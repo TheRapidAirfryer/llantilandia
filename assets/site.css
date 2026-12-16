@@ -356,7 +356,6 @@ body{border-top:4px solid var(--y)}
 .ft{border-top:4px solid var(--y)}
 .ft b::after{content:"";display:block;width:18px;height:2px;background:var(--y);margin-top:8px}
 .ft a:hover{color:var(--y)}
-.waf{box-shadow:0 0 0 4px var(--y),0 8px 24px rgba(0,0,0,.18)}
 .total{background:#fffbe0;border:1px solid #f4e88c;border-radius:12px;padding:14px 16px}
 .stage{background:radial-gradient(circle at 50% 55%,#fff7b8 0,var(--g) 62%)}
 .store:hover,.box:hover,.step:hover{border-color:var(--y)}
@@ -386,3 +385,7 @@ body{border-top:4px solid var(--y)}
 .hnkey i.g{background:#e4e4e0}
 .waf{box-shadow:0 8px 24px rgba(0,0,0,.18)}
 body{border-top:0}
+/* selector del buscador: una sola fila */
+.ftabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:420px;flex-wrap:nowrap}
+.ftabs button{white-space:nowrap;padding:8px 6px;text-align:center}
+@media (max-width:520px){.finder{padding:14px;border-radius:14px}.ftabs{max-width:none}.ftabs button{font-size:13px;padding:8px 4px}.frow select{padding:8px;font-size:16px}}
