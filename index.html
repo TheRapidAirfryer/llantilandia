@@ -152,7 +152,7 @@ $('#bcards').innerHTML = [
  ['SUV y camioneta','3,450','Goodyear','goodyear-efficientgrip-suv','Goodyear EfficientGrip SUV'],
  ['Pickup','3,790','Savero','gtradial-savero-ht2','GT Radial Savero HT2'],
  ['4x4 todo terreno','3,990','Adventuro','gtradial-adventuro-mt','GT Radial Adventuro M/T']
-].map(([t,a,b,f,n]) => `<a class="bc" href="llantas.html"><span class="plate">${LL.badge(b)}</span><h3>${t}</h3><span class="from">Desde <span class="amt">L ${a}</span></span><div class="tw"><img src="assets/img/marcas/${f}.webp" alt="${n}" loading="lazy" width="600" height="600"></div></a>`).join('');
+].map(([t,a,b,f,n]) => `<a class="bc" href="llantas.html"><span class="plate">${LL.badge(b)}</span><h3>${t}</h3><span class="from">Desde <span class="amt">L ${a}</span></span><div class="tw"><img src="assets/img/marcas/${f}.webp" alt="${n}" width="600" height="600"></div></a>`).join('');
 
 $('#stores').innerHTML = LL.S.slice(0, 6).map(x => `<div class="st"><b>${x.c}</b>${x.sun ? x.a + ' · abre domingos' : x.a}<br><a href="${LL.maps(x.c + ' ' + x.n)}" target="_blank" rel="noopener">Cómo llegar</a></div>`).join('');
 }

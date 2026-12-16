@@ -366,3 +366,5 @@ body{border-top:4px solid var(--y)}
 .tl div::before{width:11px;height:11px}
 .ft .logo b{color:var(--r)}.ft .logo b::after{display:none}.ft .logo i{color:#9a9a9a}
 .ft a.logo{display:inline-flex;padding:0}
+/* tarjetas de marcas: altura según contenido en celular */
+@media (max-width:900px){.bc{min-height:0;padding:16px 16px 0}.bc h3{font-size:17px}.bc .tw{margin-top:18px;padding-top:0;width:100%;margin-bottom:-42%}}
