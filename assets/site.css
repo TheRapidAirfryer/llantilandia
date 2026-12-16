@@ -368,3 +368,21 @@ body{border-top:4px solid var(--y)}
 .ft a.logo{display:inline-flex;padding:0}
 /* tarjetas de marcas: altura según contenido en celular */
 @media (max-width:900px){.bc{min-height:0;padding:16px 16px 0}.bc h3{font-size:17px}.bc .tw{margin-top:18px;padding-top:0;width:100%;margin-bottom:-42%}}
+/* mapa por departamentos */
+.hnmap{background:var(--g);border-radius:16px;padding:14px}
+.hnmap svg{display:block;width:100%;height:auto}
+.hnmap .dep{fill:#e4e4e0;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.hnmap .dep.on{fill:var(--y);transition:fill .2s}
+.hnmap .dep.on[tabindex]{cursor:pointer}
+.hnmap .dep.on[tabindex]:hover{fill:#f2d600}
+.hnmap .dep.sel{fill:#111}
+.hnmap .dep:focus{outline:none;stroke:#111;stroke-width:3}
+.hnmap .pin{fill:#111;stroke:#fff;stroke-width:3}
+.hnmap .dep.sel~.pin{stroke:#fff}
+.hnmap .lab{font:600 26px Inter,sans-serif;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.hnkey{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:10px}
+.hnkey span{display:inline-flex;align-items:center;gap:6px}
+.hnkey i{width:12px;height:12px;border-radius:3px;background:var(--y)}
+.hnkey i.g{background:#e4e4e0}
+.waf{box-shadow:0 8px 24px rgba(0,0,0,.18)}
+body{border-top:0}

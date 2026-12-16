@@ -11,28 +11,30 @@
 </head>
 <body>
 <div id="hd"></div>
-<section class="phero"><div class="w"><div class="crumbs" style="padding-top:20px"><a href="index.html">Inicio</a> / Sucursales</div><h1>Estamos a nivel nacional</h1><p>11 tiendas en 8 ciudades de Honduras. Encuentra la más cercana, mira su horario y llega con un toque.</p><div class="stat"><div><b>11</b>tiendas</div><div><b>8</b>ciudades</div><div><b>Domingo</b>abierto en Blvd. Los Próceres</div></div></div></section>
+<section class="phero"><div class="w"><div class="crumbs" style="padding-top:20px"><a href="index.html">Inicio</a> / Sucursales</div><h1>Estamos a nivel nacional</h1><p>11 tiendas en 7 departamentos y 8 ciudades de Honduras. Encuentra la más cercana, mira su horario y llega con un toque.</p><div class="stat"><div><b>11</b>tiendas</div><div><b>7</b>departamentos</div><div><b>Domingo</b>abierto en Blvd. Los Próceres</div></div></div></section>
 <section class="sec"><div class="w">
-<div class="filters-row" id="cities" role="group" aria-label="Filtrar por ciudad"></div>
+<div class="split" style="align-items:start;margin-bottom:48px"><div><div class="hnmap" id="map"></div><div class="hnkey"><span><i></i>Departamentos con tienda</span><span><i class="g"></i>Sin tienda por ahora</span><span>Toca un departamento para ver sus tiendas</span></div></div>
+<div><p class="kick">Horario general</p><h2 class="h2" style="margin-bottom:16px">Abrimos toda la semana</h2><p style="font-size:17px;color:var(--soft);margin:0">Lunes a viernes: 7:30 a. m. a 5:00 p. m.<br>Sábado: 7:30 a. m. a 3:00 p. m.<br>Domingo: 9:00 a. m. a 3:00 p. m. solo en Blvd. Los Próceres, San Pedro Sula.</p></div></div>
+<div class="filters-row" id="cities" role="group" aria-label="Filtrar por departamento"></div>
 <div class="g3" id="list"></div>
 <p class="sample" style="margin-top:16px">Se muestran las tiendas confirmadas en fuentes públicas. Direcciones, teléfonos y horarios de cada tienda por confirmar con Llantilandia.</p>
 </div></section>
-<section class="sec band-g"><div class="w split"><div><h2 class="h2">Horario general</h2><p style="font-size:18px;margin-top:12px">Lunes a viernes: 7:30 a. m. a 5:00 p. m.<br>Sábado: 7:30 a. m. a 3:00 p. m.<br>Domingo: 9:00 a. m. a 3:00 p. m. solo en Blvd. Los Próceres, San Pedro Sula.</p></div>
-<svg class="hn" viewBox="0 0 300 170" role="img" aria-label="Mapa de Honduras con las ciudades donde hay tiendas"><path class="land" d="M10 62 32 40l40-6 30 4 34-8 40 6 46-4 38 16 26 22-22 4-30 18-24 4-20 22-34 10-12 24-26-8-16-16-26-2-14-14-24-6-6-18-18-10z" stroke-width="1.5" stroke-linejoin="round"/><g class="pin"><circle cx="76" cy="52" r="6"/><circle cx="62" cy="44" r="5"/><circle cx="92" cy="60" r="5"/><circle cx="138" cy="40" r="5"/><circle cx="196" cy="42" r="5"/><circle cx="110" cy="86" r="5"/><circle cx="142" cy="104" r="6"/><circle cx="140" cy="146" r="5"/></g><g font-family="Inter,sans-serif" font-size="8.5" font-weight="500"><text x="44" y="30">Puerto Cortés</text><text x="20" y="68">San Pedro Sula</text><text x="98" y="58">El Progreso</text><text x="128" y="30">La Ceiba</text><text x="206" y="56">Tocoa</text><text x="60" y="94">Siguatepeque</text><text x="152" y="108">Tegucigalpa</text><text x="150" y="150">Choluteca</text></g></svg>
-</div></section>
 <div id="ft"></div>
 <script src="assets/site.js"></script>
+<script src="assets/mapa-hn.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
 LL.chrome('Sucursales');
-const cities = ['Todas', ...new Set(LL.S.map(x => x.c))];
+const deps = ['Todas', ...Object.keys(HN_DEP)];
 let cur = 'Todas';
+const map = hnMap($('#map'), { onPick: d => { cur = d; draw(); $('#cities').scrollIntoView({ block: 'nearest' }); } });
 const draw = () => {
-  $('#cities').innerHTML = cities.map(c => `<button type="button" aria-pressed="${c === cur}">${c}</button>`).join('');
-  $('#list').innerHTML = LL.S.filter(x => cur === 'Todas' || x.c === cur).map(x => `<div class="store"><span class="city">${x.c}</span><h3>${x.n}</h3>${x.sun ? '<span class="sun">Abre domingos</span>' : ''}<span>${x.a}</span><span class="hrs">${LL.HRS}${x.sun ? '<br>Domingo 9:00 a 3:00' : ''}</span><div class="acts"><a class="btn wa" href="${LL.wa('Hola, escribo por la tienda de ' + x.c + ' ' + x.n)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" href="${LL.maps(x.c + ' ' + x.n)}" target="_blank" rel="noopener">Cómo llegar</a></div></div>`).join('');
+  map.select(cur);
+  $('#cities').innerHTML = deps.map(c => `<button type="button" data-d="${c}" aria-pressed="${c === cur}">${c}${c !== 'Todas' ? ' · ' + LL.S.filter(x => HN_DEP[c].includes(x.c)).length : ''}</button>`).join('');
+  $('#list').innerHTML = LL.S.filter(x => cur === 'Todas' || HN_DEP[cur].includes(x.c)).map(x => `<div class="store"><span class="city">${x.c}</span><h3>${x.n}</h3>${x.sun ? '<span class="sun">Abre domingos</span>' : ''}<span>${x.a}</span><span class="hrs">${LL.HRS}${x.sun ? '<br>Domingo 9:00 a 3:00' : ''}</span><div class="acts"><a class="btn wa" href="${LL.wa('Hola, escribo por la tienda de ' + x.c + ' ' + x.n)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" href="${LL.maps(x.c + ' ' + x.n)}" target="_blank" rel="noopener">Cómo llegar</a></div></div>`).join('');
 };
-$('#cities').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.textContent; draw(); } });
+$('#cities').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.d; draw(); } });
 draw();
 }
 </script>
