@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nosotros · Llantilandia Honduras</title>
+<meta name="description" content="Llantilandia: importadores y distribuidores de llantas en Honduras con unos 50 años de experiencia y 11 tiendas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="hd"></div>
+<section class="phero"><div class="w"><div><div class="crumbs"><a href="index.html">Inicio</a> / Nosotros</div><h1 class="d">Unos 50 años ayudando a Honduras a llegar lejos</h1><p>Importamos y comercializamos llantas Giti, GTRadial, Savero, Adventuro, Goodyear y más, con atención cercana en 11 tiendas del país.</p><div class="stat" style="margin:0"><div><b>50</b>años aprox.</div><div><b>11</b>tiendas</div><div><b>5+</b>marcas</div></div></div><div class="art" id="art"></div></div></section>
+<section class="sec"><div class="w split"><div><p class="kick">Nuestra historia</p><h2 class="h2 d" style="margin-bottom:16px">De San Pedro Sula a todo el país</h2><p style="color:var(--soft)">Texto de historia por completar con la información de la empresa: año de fundación, fundadores y momentos clave.</p></div>
+<div class="tl"><div><b>Los inicios</b><p>Primera tienda en San Pedro Sula.</p></div><div><b>Crecimiento nacional</b><p>Apertura de tiendas en Tegucigalpa, La Ceiba, El Progreso, Siguatepeque, Puerto Cortés, Tocoa y Choluteca.</p></div><div><b>2023 · 50 años</b><p>Celebración de medio siglo de presencia en Honduras.</p></div><div><b>Hoy</b><p>11 tiendas e importación directa de marcas internacionales.</p></div></div></div></section>
+<section class="sec band-g"><div class="w"><h2 class="h2 d" style="margin-bottom:20px">Lo que nos mueve</h2><div class="g3">
+<div class="box"><h3>Calidad</h3><p>Marcas reconocidas internacionalmente y producto con garantía.</p></div>
+<div class="box"><h3>Seguridad</h3><p>Asesoría para que lleves la llanta correcta para tu vehículo y tu camino.</p></div>
+<div class="box"><h3>Buen precio</h3><p>Precios con ISV incluido, instalación sin costo y ofertas de temporada.</p></div></div></div></section>
+<section class="sec"><div class="w"><h2 class="h2 d" style="margin-bottom:18px">Marcas que representamos</h2><div class="row" id="brands"></div></div></section>
+<section class="sec band-y"><div class="w split"><div><h2 class="h2 d">Medio ambiente</h2><p style="margin-top:12px;font-size:17px">Contenido por completar con las iniciativas de la empresa, como el manejo responsable de llantas usadas.</p></div><div><h2 class="h2 d">Eventos</h2><p style="margin-top:12px;font-size:17px">Presentes en los mejores eventos de autos y motorsport del país. Galería por completar con fotos de la marca.</p></div></div></section>
+<div id="ft"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+LL.chrome('Nosotros');
+$('#art').innerHTML = LL.tire({ tread: 'road', rim: 'silver', spokes: 5, label: 'LLANTILANDIA' });
+$('#brands').innerHTML = ['Giti','GTRadial','Goodyear','Savero','Adventuro'].map(b => LL.badge(b)).join('');
+}
+</script>
+</body>
+</html>

@@ -77,7 +77,22 @@ ${sp}
 </article>`;
   }
 
-  const NAV = [['index.html', 'Inicio'], ['llantas.html', 'Llantas'], ['index.html#servicios', 'Servicios'], ['index.html#sucursales', 'Sucursales'], ['index.html#promociones', 'Promociones'], ['index.html#flotas', 'Flotas'], ['#', 'Nosotros'], ['#contacto', 'Contacto']];
+  const NAV = [['index.html', 'Inicio'], ['llantas.html', 'Llantas'], ['servicios.html', 'Servicios'], ['sucursales.html', 'Sucursales'], ['promociones.html', 'Promociones'], ['flotas.html', 'Flotas'], ['nosotros.html', 'Nosotros'], ['contacto.html', 'Contacto']];
+
+  /* Tiendas conocidas por fuentes públicas; confirmar direcciones y horarios con el cliente */
+  const S = [
+    { c: 'San Pedro Sula', n: 'Bulevar Los Próceres', a: 'Blvd. Los Próceres', sun: true },
+    { c: 'San Pedro Sula', n: 'Fernández Guzmán', a: '11 ave, 2-3 calle S.E., Col. Fernández Guzmán', tel: '2550-9142' },
+    { c: 'Tegucigalpa', n: 'Anillo Periférico', a: 'Anillo Periférico, frente al Colegio de Ingenieros' },
+    { c: 'La Ceiba', n: 'La Ceiba', a: 'Dirección por confirmar' },
+    { c: 'El Progreso', n: 'El Progreso', a: 'Dirección por confirmar' },
+    { c: 'Siguatepeque', n: 'Siguatepeque', a: 'Dirección por confirmar' },
+    { c: 'Puerto Cortés', n: 'Puerto Cortés', a: 'Dirección por confirmar' },
+    { c: 'Tocoa', n: 'Tocoa', a: 'Dirección por confirmar' },
+    { c: 'Choluteca', n: 'Choluteca', a: 'Dirección por confirmar' }
+  ];
+  const HRS = 'Lunes a viernes 7:30 a 5:00 · Sábado 7:30 a 3:00';
+  const maps = q => `https://www.google.com/maps/search/${encodeURIComponent('Llantilandia ' + q)}`;
   const LOGO = '<a class="logo" href="index.html" aria-label="Llantilandia, inicio"><b>llantilandia</b><i>y llegue lejos</i></a>';
   const WAICON = '<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>';
 
@@ -89,10 +104,10 @@ ${sp}
 <a class="btn wa" href="${wa('Hola, quiero cotizar llantas')}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
 <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div></header>`;
     const f = document.getElementById('ft');
-    if (f) f.outerHTML = `<footer class="ft" id="contacto"><div class="w">
+    if (f) f.outerHTML = `<footer class="ft"><div class="w">
 <div>${LOGO}<p style="margin:14px 0 0;max-width:34ch">Importadores y distribuidores de llantas en Honduras. Venta al detalle y por mayor, con instalación incluida.</p></div>
-<div><b>Tienda</b><a href="llantas.html">Llantas</a><a href="llantas.html">Rines de lujo</a><a href="index.html#servicios">Servicios</a><a href="index.html#promociones">Promociones</a></div>
-<div><b>Empresa</b><a href="#">Nosotros</a><a href="index.html#sucursales">Sucursales</a><a href="index.html#flotas">Flotas y mayoreo</a><a href="#">Trabaja con nosotros</a></div>
+<div><b>Tienda</b><a href="llantas.html">Llantas</a><a href="llantas.html">Rines de lujo</a><a href="servicios.html">Servicios</a><a href="promociones.html">Promociones</a></div>
+<div><b>Empresa</b><a href="nosotros.html">Nosotros</a><a href="sucursales.html">Sucursales</a><a href="flotas.html">Flotas y mayoreo</a><a href="contacto.html">Contacto</a></div>
 <div><b>Contacto</b><a href="tel:+50425509142">(+504) 2550-9142</a><a href="${wa('Hola')}" target="_blank" rel="noopener">WhatsApp 9606-4209</a><a href="mailto:info@llantilandia.com">info@llantilandia.com</a><a href="https://www.instagram.com/llantilandiahonduras/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/llantilandiahn" target="_blank" rel="noopener">Facebook</a></div>
 </div><div class="copy"><div class="w" style="padding-block:0">© ${new Date().getFullYear()} Llantilandia Honduras. Prototipo: precios, descuentos y existencias de ejemplo.</div></div></footer>
 <a class="waf" href="${wa('Hola, quiero cotizar llantas')}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WAICON}</a>`;
@@ -100,5 +115,5 @@ ${sp}
     if (b) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   }
 
-  return { tire, badge, P, card, size, wa, chrome, esc, L };
+  return { tire, badge, P, S, HRS, maps, card, size, wa, chrome, esc, L };
 })();

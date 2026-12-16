@@ -94,12 +94,13 @@
    <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></div><h3>Cambio de aceite</h3><p>Lubricación rápida con marcas de confianza.</p></div>
    <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M5 18a8 8 0 1 1 14 0"/><path d="M12 14l4-5"/></svg></div><h3>Calibración</h3><p>Presión correcta para que tus llantas duren más.</p></div>
   </div>
+  <p style="margin-top:18px"><a class="btn o" href="servicios.html">Ver todos los servicios</a></p>
  </div>
 </section>
 
 <section class="promo" id="promociones">
  <div class="w">
-  <div><h2 class="d">Tire Days</h2><p>Los mejores precios del año en todas nuestras tiendas. Llévate tus 4 llantas con instalación incluida.</p><a class="btn o" href="llantas.html">Ver ofertas</a></div>
+  <div><h2 class="d">Tire Days</h2><p>Los mejores precios del año en todas nuestras tiendas. Llévate tus 4 llantas con instalación incluida.</p><a class="btn o" href="promociones.html">Ver ofertas</a></div>
   <div class="tag"><span>Hasta</span><b>20% menos</b><span>en marcas seleccionadas</span></div>
  </div>
 </section>
@@ -116,11 +117,11 @@
    </svg>
    <div class="slist" id="stores"></div>
   </div>
-  <p class="sample">Direcciones y horarios por confirmar con cada tienda.</p>
+  <p style="margin-top:18px"><a class="btn o" href="sucursales.html">Ver todas las tiendas y horarios</a></p>
  </div>
 </section>
 
-<section class="fleet" id="flotas"><div class="w"><h2 class="d">¿Tienes una flota o un taller? Precios de mayoreo.</h2><a class="btn y" href="#" id="fleetbtn">Solicitar cotización</a></div></section>
+<section class="fleet" id="flotas"><div class="w"><h2 class="d">¿Tienes una flota o un taller? Precios de mayoreo.</h2><a class="btn y" href="flotas.html">Solicitar cotización</a></div></section>
 
 <div id="ft"></div>
 
@@ -169,14 +170,8 @@ $('#bcards').innerHTML = [
  ['k','Camión y bus','7,900','Goodyear',{tread:'hd',rim:'steel'}]
 ].map(([c,t,a,b,o]) => `<a class="bc ${c}" href="llantas.html"><h3>${t}</h3><span class="from">Desde</span><span class="amt">L ${a}</span><span class="plate">${LL.badge(b)}</span><div class="tw">${LL.tire(o)}</div></a>`).join('');
 
-$('#stores').innerHTML = [
- ['San Pedro Sula','Blvd. Los Próceres · abre domingos'],
- ['San Pedro Sula','Col. Fernández Guzmán, 11 ave, 2-3 calle S.E.'],
- ['Tegucigalpa','Anillo Periférico, frente al Colegio de Ingenieros'],
- ['La Ceiba','Lunes a sábado'],['El Progreso','Lunes a sábado'],['Siguatepeque','Lunes a sábado'],
- ['Puerto Cortés','Lunes a sábado'],['Tocoa','Lunes a sábado'],['Choluteca','Lunes a sábado']
-].map(([c,d]) => `<div class="st"><b>${c}</b>${d}<br><a href="https://www.google.com/maps/search/${encodeURIComponent('Llantilandia ' + c)}" target="_blank" rel="noopener">Cómo llegar</a></div>`).join('');
-$('#fleetbtn').href = LL.wa('Hola, quiero una cotización de mayoreo para mi flota');
+$('#stores').innerHTML = LL.S.slice(0, 6).map(x => `<div class="st"><b>${x.c}</b>${x.sun ? x.a + ' · abre domingos' : x.a}<br><a href="${LL.maps(x.c + ' ' + x.n)}" target="_blank" rel="noopener">Cómo llegar</a></div>`).join('');
+
 }
 </script>
 </body>
