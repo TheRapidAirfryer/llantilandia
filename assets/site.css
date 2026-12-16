@@ -326,3 +326,43 @@ textarea{font:inherit;font-size:16px;border:1px solid var(--line2);border-radius
 @media (max-width:420px){.opts,.cta{grid-template-columns:1fr}}
 .ft .logo b{display:block;font:800 23px/1 var(--disp);color:#fff;letter-spacing:-.04em;margin:0}.ft .logo i{margin-top:4px}
 .band-g .bc{background:#fff}
+
+/* toques de amarillo Llantilandia */
+::selection{background:var(--y);color:var(--k)}
+body{border-top:4px solid var(--y)}
+.hl{background:linear-gradient(transparent 62%,var(--y) 62%,var(--y) 92%,transparent 92%);padding-inline:2px}
+.media{background:var(--y)}
+.media img{filter:drop-shadow(0 30px 30px rgba(0,0,0,.28))}
+.media .chipy{background:#fff}
+.btn.wa:hover{background:var(--y);color:var(--k)}
+.btn.o:hover{border-color:var(--k);background:var(--y)}
+.ct:hover{background:var(--y);border-color:var(--y)}
+.pic{transition:box-shadow .2s}
+.card:hover .pic{box-shadow:inset 0 0 0 2px var(--y)}
+.card .body h3 a{background:linear-gradient(var(--y),var(--y)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.card:hover .body h3 a{background-size:100% 2px}
+.nums div:first-child{background:var(--y);color:#3a3a3a}
+.bc:hover{background:var(--y);border-color:var(--y)}
+.bc:hover .plate .bl{border-color:#fff}
+.sv .ic,.box .ic,.ch .ic{background:var(--y)!important}
+.svcs .sv{transition:background .2s}
+.svcs .sv:hover{background:#fffbe0}
+.strip .bl{transition:color .2s}
+.strip .bl:hover{color:var(--k)}
+.phero h1::after{content:"";display:block;width:56px;height:4px;background:var(--y);margin-top:22px;border-radius:2px}
+.fleet{background:linear-gradient(90deg,var(--y) 0 6px,transparent 6px)}
+.fleet .btn.o{background:var(--y);border-color:var(--y)}
+.fleet .btn.o:hover{background:var(--k);border-color:var(--k);color:#fff}
+.ft{border-top:4px solid var(--y)}
+.ft b::after{content:"";display:block;width:18px;height:2px;background:var(--y);margin-top:8px}
+.ft a:hover{color:var(--y)}
+.waf{box-shadow:0 0 0 4px var(--y),0 8px 24px rgba(0,0,0,.18)}
+.total{background:#fffbe0;border:1px solid #f4e88c;border-radius:12px;padding:14px 16px}
+.stage{background:radial-gradient(circle at 50% 55%,#fff7b8 0,var(--g) 62%)}
+.store:hover,.box:hover,.step:hover{border-color:var(--y)}
+.store,.box,.step{transition:border-color .2s}
+.filters-row button:hover{border-color:var(--y)}
+.chk input{accent-color:#e0c800}
+.tl div::before{width:11px;height:11px}
+.ft .logo b{color:var(--r)}.ft .logo b::after{display:none}.ft .logo i{color:#9a9a9a}
+.ft a.logo{display:inline-flex;padding:0}
