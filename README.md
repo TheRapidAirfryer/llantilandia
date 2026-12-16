@@ -4,6 +4,7 @@ Prototipo del nuevo sitio de Llantilandia Honduras (llantilandia.com), en HTML, 
 
 - `index.html` Inicio: buscador por medida, llantas destacadas estilo tienda en línea, categorías, marcas por categoría, servicios, promociones, tiendas y mayoreo.
 - `llantas.html` Catálogo con filtros por medida, tipo de vehículo, marca y ofertas. Acepta la medida del buscador del inicio (`llantas.html#205-55-16`).
+- `producto.html` Detalle de llanta (`producto.html#giti-gitixcursion-xt71`): galería, medida y cantidad, total, Cotizar por WhatsApp, pestañas de descripción, características y reseñas, y relacionados.
 - `servicios.html` Servicios en tienda, cómo funciona y preguntas frecuentes.
 - `sucursales.html` Tiendas con filtro por ciudad, horario, WhatsApp y Cómo llegar.
 - `promociones.html` Ofertas vigentes en tarjetas de producto y condiciones.

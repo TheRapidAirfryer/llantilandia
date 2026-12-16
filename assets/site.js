@@ -65,6 +65,7 @@ ${sp}
     { b: 'GTRadial', m: 'Línea camión y bus', w: 1100, p: 0, r: 22, t: 'camion', d: 'Para camión y bus en rutas largas.', pr: 7900, old: 0, tags: [], tread: 'hd', rim: 'steel', sp: 0 },
     { b: 'Giti', m: 'GitiControl P10', w: 225, p: 45, r: 18, t: 'auto', d: 'Deportiva, gran respuesta en curvas.', pr: 3150, old: 0, tags: [], tread: 'road', rim: 'black', sp: 5 }
   ];
+  const slug = x => (x.b + '-' + x.m).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const size = x => x.p ? `${x.w}/${x.p} R${x.r}` : `${x.w} R${x.r}`;
   const L = n => 'L ' + n.toLocaleString('en-US');
 
@@ -72,10 +73,10 @@ ${sp}
     const s = size(x);
     const pct = x.old ? Math.round((1 - x.pr / x.old) * 100) : 0;
     return `<article class="card">
-<div class="pic">${badge(x.b, 1)}${pct ? `<span class="off">-${pct}%</span>` : ''}${img(x, x.b + ' ' + x.m + ' ' + s)}</div>
-<div class="body"><h3>${esc(x.b === 'Savero' || x.b === 'Adventuro' ? 'GTRadial ' + x.m : x.m)}</h3><span class="size">${s}</span><p>${esc(x.d)}</p>
+<a class="pic" href="producto.html#${slug(x)}" aria-label="Ver ${esc(x.m)}">${badge(x.b, 1)}${pct ? `<span class="off">-${pct}%</span>` : ''}${img(x, x.b + ' ' + x.m + ' ' + s)}</a>
+<div class="body"><h3><a href="producto.html#${slug(x)}" style="text-decoration:none">${esc(x.b === 'Savero' || x.b === 'Adventuro' ? 'GTRadial ' + x.m : x.m)}</a></h3><span class="size">${s}</span><p>${esc(x.d)}</p>
 <div class="price"><b>${L(x.pr)}</b>${x.old ? `<s>${L(x.old)}</s>` : ''}<small>c/u, ISV incluido</small></div></div>
-<div class="acts"><a class="btn wa" href="${wa(`Hola, quiero cotizar ${x.b} ${x.m} ${s}`)}" target="_blank" rel="noopener">Cotizar</a><a class="btn o" href="llantas.html#${encodeURIComponent(x.m)}">Detalles</a></div>
+<div class="acts"><a class="btn wa" href="${wa(`Hola, quiero cotizar ${x.b} ${x.m} ${s}`)}" target="_blank" rel="noopener">Cotizar</a><a class="btn o" href="producto.html#${slug(x)}">Detalles</a></div>
 </article>`;
   }
 
@@ -117,5 +118,5 @@ ${sp}
     if (b) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   }
 
-  return { tire, img, badge, P, S, HRS, maps, card, size, wa, chrome, esc, L };
+  return { slug, tire, img, badge, P, S, HRS, maps, card, size, wa, chrome, esc, L };
 })();
