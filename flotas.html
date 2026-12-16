@@ -6,15 +6,15 @@
 <meta name="description" content="Llantas por mayor para flotas, transportistas, talleres y empresas en Honduras. Cotiza con Llantilandia.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,500;0,600;0,800;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div id="hd"></div>
-<section class="phero"><div class="w"><div><div class="crumbs"><a href="index.html">Inicio</a> / Flotas y mayoreo</div><h1 class="d">Llantas por mayor para flotas y talleres</h1><p>Precios especiales por volumen, llantas para camión, bus y rastra, y atención directa de ventas corporativas.</p><a class="btn y" href="#cotizar">Solicitar cotización</a></div><div class="art" id="art"></div></div></section>
+<section class="phero"><div class="w"><div class="crumbs" style="padding-top:20px"><a href="index.html">Inicio</a> / Flotas y mayoreo</div><h1>Llantas por mayor para flotas y talleres</h1><p>Precios especiales por volumen, llantas para camión, bus y rastra, y atención directa de ventas corporativas.</p><a class="btn y" href="#cotizar">Solicitar cotización</a></div></section>
 <section class="sec"><div class="w"><div class="g3" id="ben"></div></div></section>
-<section class="sec band-g"><div class="w"><h2 class="h2 d" style="margin-bottom:20px">Para cada tipo de operación</h2><div class="bcards" id="types"></div></div></section>
-<section class="sec" id="cotizar"><div class="w split"><div><p class="kick">Cotización empresarial</p><h2 class="h2 d">Cuéntanos qué necesitas</h2><p style="color:var(--soft);margin-top:12px">Al enviar se abre WhatsApp con tu solicitud lista para mandar a nuestro equipo de ventas.</p></div>
+<section class="sec band-g"><div class="w"><h2 class="h2" style="margin-bottom:20px">Para cada tipo de operación</h2><div class="bcards" id="types"></div></div></section>
+<section class="sec" id="cotizar"><div class="w split"><div><p class="kick">Cotización empresarial</p><h2 class="h2">Cuéntanos qué necesitas</h2><p style="color:var(--soft);margin-top:12px">Al enviar se abre WhatsApp con tu solicitud lista para mandar a nuestro equipo de ventas.</p></div>
 <form class="form box" id="fleet">
 <label>Empresa<input id="f1" required autocomplete="organization"></label>
 <label>Contacto<input id="f2" required autocomplete="name"></label>
@@ -29,9 +29,8 @@
 {
 const $ = s => document.querySelector(s);
 LL.chrome('Flotas');
-$('#art').innerHTML = LL.tire({ tread: 'hd', rim: 'steel', label: 'MAYOREO' });
 $('#ben').innerHTML = [['Precio por volumen','Tarifas especiales según cantidad y frecuencia de compra.'],['Existencia nacional','11 tiendas para atender a tu flota donde opere.'],['Asesoría técnica','Te ayudamos a elegir la llanta correcta para tu ruta y carga.']].map(([t,d]) => `<div class="box"><h3>${t}</h3><p>${d}</p></div>`).join('');
-$('#types').innerHTML = [['y','Transporte de carga','Camión y rastra',{tread:'hd',rim:'steel'}],['k','Transporte de pasajeros','Bus y microbús',{tread:'hd',rim:'steel'}],['y','Flotas de reparto','Pickup y panel',{tread:'road',rim:'black',spokes:6}],['k','Talleres y revendedores','Todas las medidas',{tread:'road',rim:'silver',spokes:5}]].map(([c,t,s,o]) => `<div class="bc ${c}"><h3>${t}</h3><span class="from">${s}</span><div class="tw" style="margin-top:28px">${LL.img(null)}</div></div>`).join('');
+$('#types').innerHTML = [['y','Transporte de carga','Camión y rastra',{tread:'hd',rim:'steel'}],['k','Transporte de pasajeros','Bus y microbús',{tread:'hd',rim:'steel'}],['y','Flotas de reparto','Pickup y panel',{tread:'road',rim:'black',spokes:6}],['k','Talleres y revendedores','Todas las medidas',{tread:'road',rim:'silver',spokes:5}]].map(([c,t,s,o]) => `<div class="bc ${c}"><h3>${t}</h3><span class="from">${s}</span><div class="tw">${LL.img(null)}</div></div>`).join('');
 $('#fleet').addEventListener('submit', e => { e.preventDefault(); const v = i => $(i).value.trim(); window.open(LL.wa(`Hola, solicito cotización de mayoreo.\nEmpresa: ${v('#f1')}\nContacto: ${v('#f2')}\nCiudad: ${v('#f3')}\nFlota: ${v('#f4')}\nNecesito: ${v('#f5')}`), '_blank', 'noopener'); });
 }
 </script>

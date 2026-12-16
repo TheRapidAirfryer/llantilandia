@@ -43,14 +43,8 @@ ${sp}
 
   const IMG = 'assets/img/llanta-default.webp';
   const img = (x, alt) => `<img src="${x && x.img || IMG}" srcset="${x && x.img || 'assets/img/llanta-default-400.webp 400w, ' + IMG + ' 800w'}" sizes="(max-width:760px) 45vw, 280px" alt="${esc(alt || 'Llanta')}" loading="lazy" width="800" height="800">`;
-  const BRANDS = {
-    Giti: '<span class="bl giti">Giti</span>',
-    GTRadial: '<span class="bl gt"><span>GT</span>RADIAL</span>',
-    Goodyear: '<span class="bl gy">GOODYEAR</span>',
-    Savero: '<span class="bl sv">SAVERO</span>',
-    Adventuro: '<span class="bl ad">ADVENTURO</span>'
-  };
-  const badge = (b, sm) => (BRANDS[b] || `<span class="bl">${esc(b)}</span>`).replace('class="bl', `class="bl${sm ? ' sm' : ''}`);
+  const BNAME = { GTRadial: 'GT Radial' };
+  const badge = (b, sm) => `<span class="bl${sm ? ' sm' : ''}">${esc(BNAME[b] || b)}</span>`;
 
   /* Catálogo de ejemplo: modelos reales de las marcas, precios ficticios */
   const P = [
@@ -74,9 +68,9 @@ ${sp}
     const pct = x.old ? Math.round((1 - x.pr / x.old) * 100) : 0;
     return `<article class="card">
 <a class="pic" href="producto.html#${slug(x)}" aria-label="Ver ${esc(x.m)}">${badge(x.b, 1)}${pct ? `<span class="off">-${pct}%</span>` : ''}${img(x, x.b + ' ' + x.m + ' ' + s)}</a>
-<div class="body"><h3><a href="producto.html#${slug(x)}" style="text-decoration:none">${esc(x.b === 'Savero' || x.b === 'Adventuro' ? 'GTRadial ' + x.m : x.m)}</a></h3><span class="size">${s}</span><p>${esc(x.d)}</p>
+<div class="body"><h3><a href="producto.html#${slug(x)}" style="text-decoration:none">${esc(x.b === 'Savero' || x.b === 'Adventuro' ? 'GT Radial ' + x.m : x.m)}</a></h3><span class="size">${s} · ${esc(BNAME[x.b] || x.b)}</span>
 <div class="price"><b>${L(x.pr)}</b>${x.old ? `<s>${L(x.old)}</s>` : ''}<small>c/u, ISV incluido</small></div></div>
-<div class="acts"><a class="btn wa" href="${wa(`Hola, quiero cotizar ${x.b} ${x.m} ${s}`)}" target="_blank" rel="noopener">Cotizar</a><a class="btn o" href="producto.html#${slug(x)}">Detalles</a></div>
+<div class="acts"><a class="btn wa" href="${wa(`Hola, quiero cotizar ${x.b} ${x.m} ${s}`)}" target="_blank" rel="noopener">${WASM}Cotizar</a><a class="btn o" href="producto.html#${slug(x)}">Detalles</a></div>
 </article>`;
   }
 
@@ -97,22 +91,22 @@ ${sp}
   const HRS = 'Lunes a viernes 7:30 a 5:00 · Sábado 7:30 a 3:00';
   const maps = q => `https://www.google.com/maps/search/${encodeURIComponent('Llantilandia ' + q)}`;
   const LOGO = '<a class="logo" href="index.html" aria-label="Llantilandia, inicio"><b>llantilandia</b><i>y llegue lejos</i></a>';
+  const WASM = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>';
   const WAICON = '<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>';
 
   function chrome(current) {
     const h = document.getElementById('hd');
-    if (h) h.outerHTML = `<div class="top"><div class="w"><span>Lunes a viernes 7:30 a 5:00 · Sábado 7:30 a 3:00 · Domingos en Blvd. Los Próceres</span><span class="hide">11 tiendas en todo el país</span><a href="${wa('Hola, quiero información de llantas')}" target="_blank" rel="noopener">WhatsApp 9606-4209</a></div></div>
-<header class="hd"><div class="w">${LOGO}
+    if (h) h.outerHTML = `<header class="hd"><div class="w">${LOGO}
 <nav class="nav" id="nav" aria-label="Principal">${NAV.map(([u, t]) => `<a href="${u}"${t === current ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-<a class="btn wa" href="${wa('Hola, quiero cotizar llantas')}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-<button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div></header>`;
+<div class="hact"><a class="tel" href="tel:+50425509142">2550-9142</a><a class="btn wa" href="${wa('Hola, quiero cotizar llantas')}" target="_blank" rel="noopener">${WASM}Cotizar</a></div>
+<button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div></header>`;
     const f = document.getElementById('ft');
     if (f) f.outerHTML = `<footer class="ft"><div class="w">
-<div>${LOGO}<p style="margin:14px 0 0;max-width:34ch">Importadores y distribuidores de llantas en Honduras. Venta al detalle y por mayor, con instalación incluida.</p></div>
+<div>${LOGO}<p style="margin:16px 0 0;max-width:32ch;line-height:1.6">Importadores y distribuidores de llantas en Honduras. Venta al detalle y por mayor, con instalación incluida.</p></div>
 <div><b>Tienda</b><a href="llantas.html">Llantas</a><a href="llantas.html">Rines de lujo</a><a href="servicios.html">Servicios</a><a href="promociones.html">Promociones</a></div>
 <div><b>Empresa</b><a href="nosotros.html">Nosotros</a><a href="sucursales.html">Sucursales</a><a href="flotas.html">Flotas y mayoreo</a><a href="contacto.html">Contacto</a></div>
 <div><b>Contacto</b><a href="tel:+50425509142">(+504) 2550-9142</a><a href="${wa('Hola')}" target="_blank" rel="noopener">WhatsApp 9606-4209</a><a href="mailto:info@llantilandia.com">info@llantilandia.com</a><a href="https://www.instagram.com/llantilandiahonduras/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/llantilandiahn" target="_blank" rel="noopener">Facebook</a></div>
-</div><div class="copy"><div class="w" style="padding-block:0">© ${new Date().getFullYear()} Llantilandia Honduras. Prototipo: precios, descuentos y existencias de ejemplo.</div></div></footer>
+</div><div class="copy"><div class="w"><span>© ${new Date().getFullYear()} Llantilandia Honduras</span><span>Prototipo · precios, descuentos y existencias de ejemplo</span></div></div></footer>
 <a class="waf" href="${wa('Hola, quiero cotizar llantas')}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WAICON}</a>`;
     const b = document.getElementById('burger'), n = document.getElementById('nav');
     if (b) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });

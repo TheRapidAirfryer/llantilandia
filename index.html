@@ -6,7 +6,7 @@
 <meta name="description" content="Llantas Giti, GTRadial, Goodyear, Savero y Adventuro con instalación incluida en 11 tiendas de Honduras. Cotiza por WhatsApp.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,500;0,600;0,800;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -15,23 +15,24 @@
 <section class="hero">
  <div class="w">
   <div>
-   <h1 class="d">Tu llanta ideal, <em>instalada hoy</em> en la tienda más cercana.</h1>
-   <p class="lead">Giti, GTRadial, Goodyear y más, con instalación incluida y precios con ISV. Busca tu medida y cotiza por WhatsApp en segundos.</p>
+   <p class="kick">Llantas con instalación en 11 tiendas</p>
+   <h1>Tu llanta ideal, instalada hoy.</h1>
+   <p class="lead">Giti, GT Radial, Goodyear y más, con precios que incluyen ISV. Busca tu medida y cotiza por WhatsApp en segundos.</p>
    <form class="finder" id="finder">
     <div class="ftabs" role="group" aria-label="Tipo de búsqueda"><button type="button" aria-pressed="true">Por medida</button><button type="button" aria-pressed="false">Pickup y 4x4</button><button type="button" aria-pressed="false">Camión y bus</button></div>
     <div class="frow">
      <label>Ancho<select id="fw"></select></label>
      <label>Perfil<select id="fp"></select></label>
      <label>Rin<select id="fr"></select></label>
-     <button class="btn y" type="submit">Buscar llantas</button>
+     <button class="btn y" type="submit">Buscar</button>
     </div>
     <div class="fnote">La medida está en el costado de tu llanta, por ejemplo 205/55 R16.</div>
    </form>
   </div>
-  <div class="stack" aria-hidden="true">
-   <div class="t t2" id="t2"></div>
-   <div class="t t1" id="t1"></div>
-   <div class="pill"><b>11 tiendas</b>en 8 ciudades del país</div>
+  <div class="media">
+   <img src="assets/img/marcas/gtradial-adventuro-mt.webp" alt="Llanta GT Radial Adventuro M/T" width="500" height="495">
+   <span class="chipy">Instalación incluida</span>
+   <div class="note"><b>11 tiendas</b>en 8 ciudades de Honduras</div>
   </div>
  </div>
 </section>
@@ -39,89 +40,80 @@
 <div class="strip"><div class="w" id="strip"></div></div>
 
 <section class="sec">
- <div class="w cats">
-  <div>
-   <p class="kick">Compra por categoría</p>
-   <h2 class="h2 d">Llantas para cada camino</h2>
-   <div class="ctiles" id="ctiles"></div>
-  </div>
-  <div class="truck" aria-hidden="true">
-   <svg viewBox="0 0 520 300">
-    <path d="M40 200 L52 150 Q60 132 82 128 L170 120 L210 74 Q218 64 234 64 L346 64 Q362 64 368 78 L384 122 L470 132 Q492 136 494 158 L496 200 Z" fill="#161616"/>
-    <path d="M222 80 L340 80 L354 120 L196 120 Z" fill="#9fb3c2"/><path d="M276 80 h6 v40 h-6z" fill="#161616"/>
-    <path d="M40 200 L496 200 L492 214 L44 214 Z" fill="#0c0c0c"/>
-    <rect x="470" y="148" width="22" height="10" rx="3" fill="#ffe500"/><rect x="44" y="160" width="16" height="10" rx="3" fill="#e30613"/>
-    <path d="M60 180 h420" stroke="#2c2c2c" stroke-width="3"/>
-   </svg>
-   <div id="truckwheels" style="position:absolute;inset:0;pointer-events:none"></div>
-  </div>
+ <div class="w">
+  <p class="kick">Compra por categoría</p>
+  <h2 class="h2">Llantas para cada camino</h2>
+  <div class="ctiles" id="ctiles"></div>
  </div>
 </section>
 
 <section class="sec" style="padding-top:0" id="destacadas">
  <div class="w">
-  <div style="text-align:center"><p class="kick">Tienda en línea</p><h2 class="h2 d">Llantas destacadas</h2></div>
-  <div class="tabs" role="group" aria-label="Filtrar destacadas"><button type="button" data-t="top" aria-pressed="true">Más vendidas</button><button type="button" data-t="pickup" aria-pressed="false">Pickup y 4x4</button><button type="button" data-t="oferta" aria-pressed="false">Ofertas</button></div>
+  <div class="head"><div><p class="kick">Tienda en línea</p><h2 class="h2">Llantas destacadas</h2></div>
+  <div class="tabs" role="group" aria-label="Filtrar destacadas"><button type="button" data-t="top" aria-pressed="true">Más vendidas</button><button type="button" data-t="pickup" aria-pressed="false">Pickup y 4x4</button><button type="button" data-t="oferta" aria-pressed="false">Ofertas</button></div></div>
   <div class="grid" id="feat"></div>
-  <p class="sample" style="text-align:center;margin-top:16px">Precios y descuentos de ejemplo. <a href="llantas.html">Ver todo el catálogo</a></p>
+  <p style="margin-top:32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span class="sample">Precios y descuentos de ejemplo.</span><a class="link" href="llantas.html">Ver todo el catálogo →</a></p>
  </div>
 </section>
 
-<section class="lead-band">
+<section class="sec why">
  <div class="w">
-  <div id="bigtire"></div>
   <div>
-   <p class="kick">Servicio de primera y las mejores marcas</p>
-   <h2 class="d">Las marcas líderes, con unos 50 años de experiencia en Honduras</h2>
-   <a class="btn wa" href="tel:+50425509142">Llámanos (+504) 2550-9142</a>
+   <p class="kick">Por qué Llantilandia</p>
+   <h2>Las marcas líderes, con unos 50 años de experiencia en Honduras.</h2>
+   <p>Importamos directamente y te atendemos en tienda con técnicos que te ayudan a elegir la llanta correcta para tu vehículo y tu camino.</p>
+   <a class="btn o" href="nosotros.html">Conoce nuestra historia</a>
+  </div>
+  <div class="nums">
+   <div><b>50</b>años de experiencia, aprox.</div>
+   <div><b>11</b>tiendas en todo el país</div>
+   <div><b>5+</b>marcas internacionales</div>
+   <div><b>0</b>costo de instalación</div>
   </div>
  </div>
 </section>
 
 <section class="sec">
  <div class="w">
+  <div class="head"><div><p class="kick">Nuestras marcas</p><h2 class="h2">Una marca para cada vehículo</h2></div><a class="link" href="llantas.html">Ver todas →</a></div>
   <div class="bcards" id="bcards"></div>
  </div>
 </section>
 
 <section class="sec" id="servicios" style="padding-top:0">
  <div class="w">
-  <p class="kick">En todas nuestras tiendas</p>
-  <h2 class="h2 d">Servicios mientras esperas</h2>
+  <div class="head"><div><p class="kick">En todas nuestras tiendas</p><h2 class="h2">Servicios mientras esperas</h2></div><a class="link" href="servicios.html">Todos los servicios →</a></div>
   <div class="svcs">
-   <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Instalación</h3><p>Montaje incluido al comprar tus llantas.</p></div>
-   <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M3 12h18M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg></div><h3>Alineado y balanceo</h3><p>Manejo estable y desgaste parejo.</p></div>
-   <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></div><h3>Cambio de aceite</h3><p>Lubricación rápida con marcas de confianza.</p></div>
-   <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M5 18a8 8 0 1 1 14 0"/><path d="M12 14l4-5"/></svg></div><h3>Calibración</h3><p>Presión correcta para que tus llantas duren más.</p></div>
+   <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Instalación</h3><p>Montaje incluido al comprar tus llantas.</p></div>
+   <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 12h18M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg></div><h3>Alineado y balanceo</h3><p>Manejo estable y desgaste parejo.</p></div>
+   <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></div><h3>Cambio de aceite</h3><p>Lubricación rápida con marcas de confianza.</p></div>
+   <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M5 18a8 8 0 1 1 14 0"/><path d="M12 14l4-5"/></svg></div><h3>Calibración</h3><p>Presión correcta para que tus llantas duren más.</p></div>
   </div>
-  <p style="margin-top:18px"><a class="btn o" href="servicios.html">Ver todos los servicios</a></p>
  </div>
 </section>
 
 <section class="promo" id="promociones">
- <div class="w">
-  <div><h2 class="d">Tire Days</h2><p>Los mejores precios del año en todas nuestras tiendas. Llévate tus 4 llantas con instalación incluida.</p><a class="btn o" href="promociones.html">Ver ofertas</a></div>
-  <div class="tag"><span>Hasta</span><b>20% menos</b><span>en marcas seleccionadas</span></div>
- </div>
+ <div class="w"><div class="panel">
+  <div><h2>Tire Days</h2><p>Los mejores precios del año en todas nuestras tiendas. Llévate tus 4 llantas con instalación incluida.</p><a class="btn wa" href="promociones.html">Ver ofertas</a></div>
+  <div class="tag"><span>Hasta</span><b>-20%</b><span>en marcas seleccionadas</span></div>
+ </div></div>
 </section>
 
 <section class="sec" id="sucursales">
  <div class="w">
-  <p class="kick">Estamos a nivel nacional</p>
-  <h2 class="h2 d">Encuentra tu tienda</h2>
+  <div class="head"><div><p class="kick">Estamos a nivel nacional</p><h2 class="h2">Encuentra tu tienda</h2></div><a class="link" href="sucursales.html">Todas las tiendas y horarios →</a></div>
   <div class="stores">
    <svg class="hn" viewBox="0 0 300 170" role="img" aria-label="Mapa de Honduras con las ciudades donde hay tiendas">
-    <path d="M10 62 32 40l40-6 30 4 34-8 40 6 46-4 38 16 26 22-22 4-30 18-24 4-20 22-34 10-12 24-26-8-16-16-26-2-14-14-24-6-6-18-18-10z" fill="#ffe500" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
-    <g fill="#e30613" stroke="#fff" stroke-width="1.5"><circle cx="76" cy="52" r="6"/><circle cx="62" cy="44" r="5"/><circle cx="92" cy="60" r="5"/><circle cx="138" cy="40" r="5"/><circle cx="196" cy="42" r="5"/><circle cx="110" cy="86" r="5"/><circle cx="142" cy="104" r="6"/><circle cx="140" cy="146" r="5"/></g>
-    <g font-family="Archivo,sans-serif" font-size="9.5" font-weight="700" fill="#111"><text x="44" y="30">Puerto Cortés</text><text x="20" y="68">San Pedro Sula</text><text x="98" y="58">El Progreso</text><text x="128" y="30">La Ceiba</text><text x="206" y="56">Tocoa</text><text x="60" y="94">Siguatepeque</text><text x="152" y="108">Tegucigalpa</text><text x="150" y="150">Choluteca</text></g>
+    <path class="land" d="M10 62 32 40l40-6 30 4 34-8 40 6 46-4 38 16 26 22-22 4-30 18-24 4-20 22-34 10-12 24-26-8-16-16-26-2-14-14-24-6-6-18-18-10z" stroke-width="1.5" stroke-linejoin="round"/>
+    <g class="pin"><circle cx="76" cy="52" r="4.5"/><circle cx="62" cy="44" r="4"/><circle cx="92" cy="60" r="4"/><circle cx="138" cy="40" r="4"/><circle cx="196" cy="42" r="4"/><circle cx="110" cy="86" r="4"/><circle cx="142" cy="104" r="4.5"/><circle cx="140" cy="146" r="4"/></g>
+    <g font-family="Inter,sans-serif" font-size="8.5" font-weight="500"><text x="44" y="32">Puerto Cortés</text><text x="20" y="68">San Pedro Sula</text><text x="98" y="58">El Progreso</text><text x="128" y="32">La Ceiba</text><text x="204" y="54">Tocoa</text><text x="62" y="96">Siguatepeque</text><text x="150" y="108">Tegucigalpa</text><text x="148" y="150">Choluteca</text></g>
    </svg>
    <div class="slist" id="stores"></div>
   </div>
-  <p style="margin-top:18px"><a class="btn o" href="sucursales.html">Ver todas las tiendas y horarios</a></p>
  </div>
 </section>
 
-<section class="fleet" id="flotas"><div class="w"><h2 class="d">¿Tienes una flota o un taller? Precios de mayoreo.</h2><a class="btn y" href="flotas.html">Solicitar cotización</a></div></section>
+<section class="fleet" id="flotas"><div class="w"><div><h2>¿Tienes una flota o un taller?</h2><p>Precios de mayoreo y atención directa de ventas corporativas.</p></div><a class="btn o" href="flotas.html">Solicitar cotización →</a></div></section>
 
 <div id="ft"></div>
 
@@ -136,42 +128,33 @@ $('#fp').innerHTML = opt([45,50,55,60,65,70,75], 55);
 $('#fr').innerHTML = opt(['R13','R14','R15','R16','R17','R18','R20'], 'R16');
 document.querySelectorAll('.ftabs button').forEach(b => b.addEventListener('click', () => document.querySelectorAll('.ftabs button').forEach(x => x.setAttribute('aria-pressed', x === b))));
 $('#finder').addEventListener('submit', e => { e.preventDefault(); location.href = `llantas.html#${$('#fw').value}-${$('#fp').value}-${$('#fr').value.slice(1)}`; });
+$('#strip').innerHTML = '<span class="lab">Distribuidores de</span>' + ['Giti','GTRadial','Goodyear','Savero','Adventuro'].map(b => LL.badge(b)).join('');
 
-$('#t1').innerHTML = LL.tire({ tread: 'at', rim: 'black', spokes: 6, label: 'LLANTILANDIA' });
-$('#t2').innerHTML = LL.tire({ tread: 'road', rim: 'silver', spokes: 10 });
-$('#bigtire').innerHTML = LL.tire({ tread: 'road', rim: 'silver', spokes: 5, label: 'LLANTILANDIA' }).replace('<svg', '<svg class="big"');
-$('#strip').innerHTML = ['Giti','GTRadial','Goodyear','Savero','Adventuro'].map(b => LL.badge(b)).join('');
-
+const st = 'fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"';
+const wh = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#111" stroke-width="1.6"/>`;
 const ic = {
- auto: '<svg viewBox="0 0 64 30"><path d="M4 21c0-5 3-6 8-7l9-7h19l10 7c6 1 10 2 10 7v3H4z" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="17" cy="24" r="4.5" fill="#ffe500" stroke="#111" stroke-width="2.5"/><circle cx="48" cy="24" r="4.5" fill="#ffe500" stroke="#111" stroke-width="2.5"/></svg>',
- pickup: '<svg viewBox="0 0 64 30"><path d="M3 23v-7l6-2 6-8h16v8h30v9z" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="16" cy="24" r="4.5" fill="#ffe500" stroke="#111" stroke-width="2.5"/><circle cx="49" cy="24" r="4.5" fill="#ffe500" stroke="#111" stroke-width="2.5"/></svg>',
- x4: '<svg viewBox="0 0 64 34"><path d="M6 22V12l6-1 4-7h24l6 7h10v11z" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="17" cy="25" r="7" fill="#ffe500" stroke="#111" stroke-width="2.5"/><circle cx="48" cy="25" r="7" fill="#ffe500" stroke="#111" stroke-width="2.5"/></svg>',
- truck: '<svg viewBox="0 0 64 30"><rect x="2" y="4" width="40" height="17" fill="none" stroke="#111" stroke-width="2.5"/><path d="M42 9h10l8 8v4H42z" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="13" cy="24" r="4" fill="#ffe500" stroke="#111" stroke-width="2.5"/><circle cx="50" cy="24" r="4" fill="#ffe500" stroke="#111" stroke-width="2.5"/></svg>',
- bus: '<svg viewBox="0 0 64 30"><rect x="2" y="3" width="58" height="19" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><path d="M8 8h10v6H8zM22 8h10v6H22zM36 8h10v6H36z" fill="#111"/><circle cx="14" cy="24" r="4" fill="#ffe500" stroke="#111" stroke-width="2.5"/><circle cx="48" cy="24" r="4" fill="#ffe500" stroke="#111" stroke-width="2.5"/></svg>',
- rim: '<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="17" cy="17" r="9" fill="#ffe500" stroke="#111" stroke-width="2.5"/><path d="M17 8v18M8 17h18" stroke="#111" stroke-width="2.5"/></svg>'
+ auto: `<svg viewBox="0 0 64 30"><path d="M4 21c0-5 3-6 8-7l9-7h19l10 7c6 1 10 2 10 7v3H4z" ${st}/>${wh(17,24,4.5)}${wh(48,24,4.5)}</svg>`,
+ pickup: `<svg viewBox="0 0 64 30"><path d="M3 23v-7l6-2 6-8h16v8h30v9z" ${st}/>${wh(16,24,4.5)}${wh(49,24,4.5)}</svg>`,
+ x4: `<svg viewBox="0 0 64 34"><path d="M6 22V12l6-1 4-7h24l6 7h10v11z" ${st}/>${wh(17,25,7)}${wh(48,25,7)}</svg>`,
+ truck: `<svg viewBox="0 0 64 30"><rect x="2" y="4" width="40" height="17" ${st}/><path d="M42 9h10l8 8v4H42z" ${st}/>${wh(13,24,4)}${wh(50,24,4)}</svg>`,
+ bus: `<svg viewBox="0 0 64 30"><rect x="2" y="3" width="58" height="19" rx="3" ${st}/><path d="M8 8h10v6H8zM22 8h10v6H22zM36 8h10v6H36z" ${st}/>${wh(14,24,4)}${wh(48,24,4)}</svg>`,
+ rim: `<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" ${st}/><circle cx="17" cy="17" r="9" ${st}/><path d="M17 8v18M8 17h18" ${st}/><circle cx="17" cy="17" r="2.5" fill="#ffe500" stroke="#111" stroke-width="1.6"/></svg>`
 };
 $('#ctiles').innerHTML = [['auto','Autos'],['pickup','Pickup y SUV'],['x4','4x4'],['truck','Camiones'],['bus','Buses'],['rim','Rines de lujo']].map(([k,t]) => `<a class="ct" href="llantas.html">${ic[k]}${t}</a>`).join('');
 
-/* ruedas del pickup */
-const tw = $('#truckwheels');
-tw.innerHTML = [[23.5,72],[78.5,72]].map(([x,y]) => `<div style="position:absolute;left:${x}%;top:${y}%;width:19%;transform:translate(-50%,-50%)">${LL.tire({ tread: 'at', rim: 'black', spokes: 6 })}</div>`).join('');
-
-/* destacadas */
 const feat = $('#feat');
 const show = t => { feat.innerHTML = LL.P.filter(x => x.tags.includes(t)).slice(0, 4).map(LL.card).join(''); };
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); show(b.dataset.t); }));
 show('top');
 
-/* 4 marcas por categoría */
 $('#bcards').innerHTML = [
- ['y','Autos','1,290','Giti','giti-comfort-t20','Giti Comfort T20'],
- ['k','SUV y camioneta','3,450','Goodyear','goodyear-efficientgrip-suv','Goodyear EfficientGrip SUV'],
- ['y','Pickup','3,790','Savero','gtradial-savero-ht2','GT Radial Savero HT2'],
- ['k','4x4 todo terreno','3,990','Adventuro','gtradial-adventuro-mt','GT Radial Adventuro M/T']
-].map(([c,t,a,b,f,n]) => `<a class="bc ${c}" href="llantas.html"><h3>${t}</h3><span class="from">Desde</span><span class="amt">L ${a}</span><span class="plate">${LL.badge(b)}</span><div class="tw"><img src="assets/img/marcas/${f}.webp" alt="${n}" loading="lazy" width="600" height="600"></div></a>`).join('');
+ ['Autos','1,290','Giti','giti-comfort-t20','Giti Comfort T20'],
+ ['SUV y camioneta','3,450','Goodyear','goodyear-efficientgrip-suv','Goodyear EfficientGrip SUV'],
+ ['Pickup','3,790','Savero','gtradial-savero-ht2','GT Radial Savero HT2'],
+ ['4x4 todo terreno','3,990','Adventuro','gtradial-adventuro-mt','GT Radial Adventuro M/T']
+].map(([t,a,b,f,n]) => `<a class="bc" href="llantas.html"><span class="plate">${LL.badge(b)}</span><h3>${t}</h3><span class="from">Desde <span class="amt">L ${a}</span></span><div class="tw"><img src="assets/img/marcas/${f}.webp" alt="${n}" loading="lazy" width="600" height="600"></div></a>`).join('');
 
 $('#stores').innerHTML = LL.S.slice(0, 6).map(x => `<div class="st"><b>${x.c}</b>${x.sun ? x.a + ' · abre domingos' : x.a}<br><a href="${LL.maps(x.c + ' ' + x.n)}" target="_blank" rel="noopener">Cómo llegar</a></div>`).join('');
-
 }
 </script>
 </body>

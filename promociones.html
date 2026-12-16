@@ -6,15 +6,15 @@
 <meta name="description" content="Ofertas vigentes en llantas Giti, GTRadial, Goodyear, Savero y Adventuro en Llantilandia Honduras.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,500;0,600;0,800;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div id="hd"></div>
-<section class="phero"><div class="w"><div><div class="crumbs"><a href="index.html">Inicio</a> / Promociones</div><h1 class="d">Tire Days: los mejores precios del año</h1><p>Descuentos en marcas seleccionadas en todas nuestras tiendas, con instalación incluida. Por tiempo limitado.</p><a class="btn wa" id="wa1" href="#" target="_blank" rel="noopener">Preguntar por ofertas</a></div><div class="art" id="art"></div></div></section>
-<section class="sec"><div class="w"><div class="cat-head" style="padding-top:0"><h2 class="h2 d">Ofertas vigentes</h2><span class="sample">Precios y descuentos de ejemplo.</span></div><div class="grid" id="offers"></div></div></section>
-<section class="promo"><div class="w"><div><h2 class="d">Compra 4 y ahorra más</h2><p>Llévate el juego completo y pregunta por los beneficios extra de la temporada en tu tienda.</p><a class="btn o" href="llantas.html">Ver catálogo completo</a></div><div class="tag"><span>Instalación</span><b>incluida</b><span>en todas las tiendas</span></div></div></section>
-<section class="sec"><div class="w faq" style="max-width:860px"><h2 class="h2 d" style="margin-bottom:10px">Condiciones</h2>
+<section class="phero"><div class="w"><div class="crumbs" style="padding-top:20px"><a href="index.html">Inicio</a> / Promociones</div><h1>Tire Days: los mejores precios del año</h1><p>Descuentos en marcas seleccionadas en todas nuestras tiendas, con instalación incluida. Por tiempo limitado.</p><a class="btn wa" id="wa1" href="#" target="_blank" rel="noopener">Preguntar por ofertas</a></div></section>
+<section class="sec"><div class="w"><div class="cat-head" style="padding-top:0"><h2 class="h2">Ofertas vigentes</h2><span class="sample">Precios y descuentos de ejemplo.</span></div><div class="grid" id="offers"></div></div></section>
+<section class="promo" style="padding-bottom:clamp(56px,8vw,112px)"><div class="w"><div class="panel"><div><h2>Compra 4 y ahorra más</h2><p>Llévate el juego completo y pregunta por los beneficios extra de la temporada en tu tienda.</p><a class="btn wa" href="llantas.html">Ver catálogo completo</a></div><div class="tag"><span>Instalación</span><b>Gratis</b><span>en todas las tiendas</span></div></div></div></section>
+<section class="sec"><div class="w faq" style="max-width:860px"><h2 class="h2" style="margin-bottom:10px">Condiciones</h2>
 <details open><summary>¿Hasta cuándo son válidas?</summary><p>Cada promoción muestra su fecha de vigencia. Aplican hasta agotar existencias.</p></details>
 <details><summary>¿Aplican en todas las tiendas?</summary><p>Sí, salvo que la promoción indique una tienda o ciudad específica.</p></details>
 <details><summary>¿Se combinan con precios de mayoreo?</summary><p>Las promociones no son acumulables con otros descuentos. Para flotas consulta la página de Flotas y mayoreo.</p></details>
@@ -25,7 +25,6 @@
 {
 const $ = s => document.querySelector(s);
 LL.chrome('Promociones');
-$('#art').innerHTML = LL.tire({ tread: 'at', rim: 'black', spokes: 6, label: 'TIRE DAYS' });
 $('#offers').innerHTML = LL.P.filter(x => x.old).map(LL.card).join('');
 $('#wa1').href = LL.wa('Hola, quiero información de las ofertas de Tire Days');
 }

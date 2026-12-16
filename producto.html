@@ -6,7 +6,7 @@
 <meta name="description" content="Detalle de llanta: medidas, características, precio con ISV e instalación incluida. Cotiza por WhatsApp con Llantilandia.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,500;0,600;0,800;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -30,7 +30,7 @@
     <label>Cantidad<div class="qty"><button type="button" id="qm" aria-label="Menos">−</button><input id="qn" type="number" min="1" max="40" value="4" inputmode="numeric" aria-label="Cantidad"><button type="button" id="qp" aria-label="Más">+</button></div></label>
    </div>
    <div class="total"><span>Total aproximado con ISV e instalación</span><b id="ptotal"></b></div>
-   <div class="cta"><a class="btn wa" id="pwa" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a><a class="btn o" href="tel:+50425509142">Llamar a tienda</a></div>
+   <div class="cta"><a class="btn wa" id="pwa" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Cotizar por WhatsApp</a><a class="btn o" href="tel:+50425509142">Llamar a tienda</a></div>
    <ul class="perks"><li>Instalación incluida en todas las tiendas</li><li>Precio con ISV incluido</li><li>Disponible en 11 tiendas, consulta existencia</li></ul>
    <div class="share"><span>Compartir</span>
     <a id="shwa" href="#" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#111"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
@@ -81,7 +81,7 @@ const USE = {
 const show = () => {
   const P = LL.P, id = decodeURIComponent(location.hash.slice(1));
   const x = P.find(p => LL.slug(p) === id) || P[0];
-  const name = (x.b === 'Savero' || x.b === 'Adventuro' ? 'GTRadial ' : '') + x.m;
+  const name = (x.b === 'Savero' || x.b === 'Adventuro' ? 'GT Radial ' : '') + x.m;
   document.title = `${name} ${LL.size(x)} · Llantilandia Honduras`;
   $('#ctype').textContent = TYPES[x.t]; $('#cname').textContent = name;
   $('#pbrand').textContent = x.b; $('#pname').textContent = name;
@@ -96,15 +96,14 @@ const show = () => {
 
   /* galería */
   const views = [
-    ['Foto', () => LL.img(x, name), ''],
-    ['Detalle de la banda', () => LL.img(x, name + ', detalle de la banda').replace('<img', '<img class="zoom"'), ''],
-    ['Vista lateral', () => LL.tire({ tread: x.tread, rim: x.rim, spokes: x.sp || 5, label: x.b === 'GTRadial' ? 'GT RADIAL' : x.b.toUpperCase() }), '']
+    ['Foto', () => LL.img(x, name)],
+    ['Detalle de la banda', () => LL.img(x, name + ', detalle de la banda').replace('<img', '<img class="zoom"')]
   ];
   const stage = i => {
     $('#stage').innerHTML = LL.badge(x.b, 1) + (pct ? `<span class="off">-${pct}%</span>` : '') + views[i][1]();
     document.querySelectorAll('#thumbs button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
   };
-  $('#thumbs').innerHTML = views.map((v, i) => `<button type="button" aria-label="${v[0]}" aria-pressed="false">${i === 2 ? LL.tire({ tread: x.tread, rim: x.rim, spokes: x.sp || 5 }) : LL.img(x, '')}</button>`).join('');
+  $('#thumbs').innerHTML = views.map((v, i) => `<button type="button" aria-label="${v[0]}" aria-pressed="false">${LL.img(x, '')}</button>`).join('');
   document.querySelectorAll('#thumbs button').forEach((b, i) => b.addEventListener('click', () => stage(i)));
   stage(0);
 
