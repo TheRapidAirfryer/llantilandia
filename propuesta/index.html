@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Propuesta web Llantilandia</title>
+<meta name="claude:search" content="Propuesta comercial para el rediseño del sitio web de una tienda de llantas en Honduras. Incluye diagnóstico del sitio actual, mapa de un sitio multipágina, contenido por página, dirección de diseño, funcionalidades, cronograma y una maqueta navegable de la página de inicio en vista escritorio y móvil. Estilo blanco con amarillo de la marca.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#141414;--soft:#5a5a5a;
+--panel:#fffbe0;--rule:#ece7c4;
+--y:#ffe500;--r:#e30613;--k:#111111;--yt:light-dark(#ffe500,#ffe500)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4vw,48px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:18.5px;color:var(--soft)}
+.small{font-size:13.5px;color:var(--soft)}
+.scroll{overflow-x:auto}
+
+/* cover */
+.cover{background:#fff;color:var(--k);position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;right:-6%;top:0;bottom:0;width:58%;background:var(--y);transform:skewX(-10deg);transform-origin:top}
+.cover .in{position:relative}
+.cover .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cover .lede{color:#444}
+.mark{display:inline-flex;flex-direction:column;align-items:flex-end;margin-bottom:28px}
+.mark b{font:400 clamp(28px,3vw,34px)/1 "Archivo Black",Archivo,sans-serif;color:var(--r);-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:2px 2px 0 #7a0008;letter-spacing:-.02em}
+.mark i{font:italic 600 13px/1 Archivo,sans-serif;color:#222;margin-top:4px;display:flex;gap:6px;align-items:center}
+.mark i::before{content:"";width:90px;height:6px;background:repeating-linear-gradient(90deg,#111 0 8px,transparent 8px 12px)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin:24px 0}
+.kpis div{font-size:14px;line-height:1.3}
+.kpis b{display:block;font:400 30px/1 "Archivo Black",sans-serif}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toc a{background:var(--y);color:#111;border:2px solid #111;text-decoration:none;padding:10px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.toc a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+
+/* browser frame */
+.frame{background:#f1f1f1;border:1px solid #ddd;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);overflow:hidden;margin-inline:auto;transition:max-width .35s}
+.frame.mob{max-width:400px}
+.fbar{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#555;font-size:13px}
+.dots{display:flex;gap:6px}.dots span{width:11px;height:11px;border-radius:50%;background:#ccc}
+.url{flex:1;background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;background:#e2e2e2;border-radius:8px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:6px 10px;border-radius:6px;font-size:13px;color:#444;min-height:28px;display:flex;align-items:center}
+.seg button[aria-pressed=true]{background:var(--y);color:#111;font-weight:700}
+.view{height:min(640px,78vh);overflow-y:auto;background:#fff;color:#111;container-type:inline-size;position:relative;overscroll-behavior:contain}
+.fcap{text-align:center;font-size:13px;color:#222;margin-top:10px}
+
+/* ===== mockup ===== */
+.m{font:15px/1.5 Archivo,sans-serif;color:#111}
+.m p{max-width:none}
+.m .w{padding-inline:clamp(14px,4cqi,44px)}
+.m-top{background:var(--y);color:#111;font-size:12.5px;display:flex;gap:16px;justify-content:space-between;padding-block:7px;flex-wrap:wrap}
+.m-top span:last-child{color:#111;font-weight:800}
+.m-nav{background:#fff;display:flex;align-items:center;gap:18px;padding-block:12px;border-bottom:1px solid #eee;box-shadow:0 2px 10px rgba(0,0,0,.04);position:sticky;top:0;z-index:3}
+.m-nav .mark{margin:0}.m-nav .mark b{font-size:25px;-webkit-text-stroke:1px #fff;text-shadow:1.5px 1.5px 0 #7a0008}.m-nav .mark i{font-size:10px}.m-nav .mark i::before{width:56px;height:4px}
+.m-links{display:flex;gap:18px;white-space:nowrap;font-weight:600;font-size:14px;margin-left:auto}
+.m-btn{background:var(--r);color:#fff;font-weight:700;border-radius:8px;padding:10px 14px;font-size:14px;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
+.m-burger{display:none;margin-left:auto;width:40px;height:40px;border-radius:8px;background:var(--y);position:relative}
+.m-burger::before,.m-burger::after{content:"";position:absolute;left:10px;right:10px;height:3px;background:#111;top:14px;box-shadow:0 6px 0 #111}
+.m-burger::after{display:none}
+.m-hero{background:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-block:clamp(26px,5cqi,56px);position:relative;overflow:hidden}
+.m-hero::after{content:"";position:absolute;right:-8%;top:-30%;width:52%;height:160%;background:var(--y);transform:skewX(-14deg);z-index:0}
+.m-hero>*{position:relative;z-index:1}
+.m-hero h2{font:400 clamp(28px,5.4cqi,50px)/1.02 "Archivo Black",sans-serif;margin:0 0 12px;letter-spacing:-.02em}
+.m-hero h2 em{font-style:normal;color:var(--r)}
+.m-hero p{font-size:15.5px;margin-bottom:16px;color:#222}
+.finder{background:#fff;border-radius:12px;padding:14px;border:2px solid var(--y);box-shadow:0 14px 30px -14px rgba(0,0,0,.25)}
+.finder strong{display:block;font-size:14px;margin-bottom:8px}
+.frow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px}
+.finder select{font:inherit;font-size:16px;border:2px solid #ddd;border-radius:8px;padding:8px;background:#fff;color:#111;min-height:44px;width:100%}
+.finder button{font:inherit;font-weight:800;background:var(--y);color:#111;border:0;border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}
+.ftabs{display:flex;gap:6px;margin-bottom:10px;font-size:13px;flex-wrap:wrap}
+.ftabs span{padding:5px 10px;border-radius:99px;background:#f1f1f1}.ftabs span:first-child{background:var(--y);color:#111;font-weight:700}
+.fres{font-size:13px;color:#333;margin-top:8px;min-height:1.4em}
+.tire{width:100%;max-width:330px;justify-self:center;filter:drop-shadow(0 18px 18px rgba(0,0,0,.3))}
+.m-brands{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;align-items:center;padding-block:18px;border-bottom:1px solid #eee}
+.m-brands span{font:400 20px/1 "Archivo Black",sans-serif;color:#9a9a9a;letter-spacing:-.01em}
+.m-sec{padding-block:clamp(26px,5cqi,48px)}
+.m-sec h3{font:400 clamp(22px,3.4cqi,30px)/1.1 "Archivo Black",sans-serif;margin:0 0 16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat{background:#fffbe0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.cat svg{height:58px;width:auto;align-self:flex-start}
+.cat b{font-size:15.5px}.cat small{color:#555;font-size:13px}
+.svc{border:1px solid #e6e6e6;box-shadow:0 6px 16px -10px rgba(0,0,0,.2);border-radius:12px;padding:14px;background:#fff}
+.svc b{display:block;margin:8px 0 4px}.svc small{font-size:13px;color:#444}
+.ic{width:38px;height:38px;border-radius:9px;background:var(--y);display:grid;place-items:center}
+.m-promo{background:var(--y);color:#111;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:center;padding-block:28px}
+.m-promo h3{color:#111;margin:0 0 8px;font:400 clamp(24px,4cqi,36px)/1.05 "Archivo Black",sans-serif}
+.m-promo p{color:#222;margin:0 0 14px}
+.tag{background:#fff;color:#111;box-shadow:0 12px 24px -12px rgba(0,0,0,.3);border-radius:14px;padding:16px;text-align:center;transform:rotate(-2deg)}
+.tag b{color:var(--r);display:block;font:400 clamp(26px,5cqi,40px)/1 "Archivo Black",sans-serif}
+.m-map{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.hn{background:#fff7b3;border-radius:12px;padding:8px}
+.slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slist div{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.35}
+.slist b{display:block;font-size:14.5px}
+.slist a{color:var(--r);font-weight:700;text-decoration:none;font-size:13px}
+.m-fleet{background:#fff;color:#111;border-top:6px solid var(--y);border-bottom:1px solid #eee;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding-block:24px}
+.m-fleet h3{margin:0;color:#111;font:400 clamp(20px,3cqi,26px)/1.1 "Archivo Black",sans-serif}
+
+.m-foot{background:#fffbe0;color:#444;border-top:4px solid var(--y);font-size:13px;padding-block:26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.m-foot b{color:#111;display:block;margin-bottom:6px}
+.m-foot .mark b{font-size:22px}
+.wa{position:sticky;bottom:14px;margin-left:auto;margin-right:14px;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);z-index:4;margin-top:-68px}
+@container (max-width:860px){.m-links{display:none}.m-nav .m-btn{margin-left:auto}}
+@container (max-width:600px){
+ .m-links,.m-nav .m-btn{display:none}.m-burger{display:block}
+ .m-hero{grid-template-columns:1fr}.m-hero::after{display:none}.tire{max-width:190px;order:-1}
+ .frow{grid-template-columns:repeat(3,minmax(0,1fr))}.frow button{grid-column:1/-1}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .m-promo,.m-map{grid-template-columns:1fr}
+ .m-foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .m-top span:nth-child(2){display:none}
+}
+
+/* proposal sections */
+nav.sec{position:sticky;top:0;z-index:10;background:#fff;border-block:1px solid #eee;box-shadow:0 2px 0 var(--y);padding:10px max(5vw,16px)}
+nav.sec .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.sec a{flex:none;color:#222;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+nav.sec a:hover{background:var(--y);color:#111}
+@media (max-width:900px){nav.sec{position:static}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.issues{display:grid;gap:10px;margin-top:8px}
+.iss{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule)}
+.iss h3{margin:0 0 4px;font-size:17px}.iss p{margin:0;color:var(--soft);font-size:15.5px}
+.lv{font-size:13px;font-weight:700;border-radius:99px;padding:4px 10px;height:max-content;text-align:center}
+.lv.a{background:var(--r);color:#fff}.lv.b{background:var(--y);color:#111}.lv.c{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
+.score{background:var(--panel);color:#111;border:2px solid var(--y);border-radius:16px;padding:22px;align-self:start}
+
+.bar{margin:12px 0}.bar span{display:flex;justify-content:space-between;font-size:14px}
+.bar i{display:block;height:10px;background:#e9e5c8;border-radius:9px;margin-top:5px;overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--v);background:var(--c,var(--r))}
+.dark{background:#fff;color:#141414;border-top:1px solid #eee}
+.dark .lede,.dark .small{color:#5a5a5a}
+.yel{background:var(--panel);color:#111;border-block:6px solid var(--y)}
+.yel .lede,.yel .small{color:#333}
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.sw div{border-radius:12px;padding:48px 14px 14px;font-size:13.5px;line-height:1.35;border:1px solid rgba(128,128,128,.3)}
+.sw b{display:block;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.chips span{border:2px solid currentColor;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
+.map{display:grid;gap:14px;margin-top:10px}
+.root{display:inline-block;background:var(--y);color:#111;font-weight:800;padding:10px 18px;border-radius:10px;justify-self:center}
+.pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pg{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.pg .no{font:400 13px/1 "Archivo Black",sans-serif;background:var(--y);color:#111;border-radius:6px;padding:6px 8px;align-self:flex-start;margin-bottom:10px}
+
+.pg h3{margin-bottom:6px}
+.pg p{font-size:14.5px;color:var(--soft);margin-bottom:8px}
+.pg ul{margin:0;padding-left:18px;font-size:14.5px}
+.pg li{margin:3px 0}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+.feat div{background:#fff;border:1px solid #eee;border-top:6px solid var(--y);border-radius:12px;padding:16px;box-shadow:0 8px 20px -14px rgba(0,0,0,.25)}
+.feat h3{margin-bottom:6px}.feat p{font-size:15px;color:#555;margin:0}
+.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+.voice div{border-radius:12px;padding:14px 16px;font-size:15px}
+.voice .no{background:var(--panel);border:1px solid var(--rule);text-decoration:line-through;color:var(--soft)}
+.voice .si{background:var(--y);color:#111;font-weight:600}
+.voice small{display:block;text-decoration:none;font-weight:700;font-size:12.5px;margin-bottom:4px;color:inherit}
+.tl{display:grid;gap:10px;margin-top:14px}
+.tr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center}
+.tr b{font-size:15px}.tr small{display:block;color:#444;font-size:13px;font-weight:400}
+.track{position:relative;height:34px;background:#fff;border:1px solid var(--rule);border-radius:8px}
+.track i{position:absolute;top:0;bottom:0;left:var(--s);width:var(--w);background:var(--y);color:#111;border-radius:8px;font-style:normal;font-size:12.5px;font-weight:700;display:flex;align-items:center;padding-inline:8px;white-space:nowrap;overflow:hidden}
+.weeks{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;font-size:13px;font-weight:700}
+.weeks div:last-child{display:grid;grid-template-columns:repeat(7,1fr)}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;padding:0;list-style:none;margin:10px 0 0}
+.need li{padding:12px 0 12px 34px;border-top:1px solid var(--rule);position:relative}
+.need li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;border-radius:6px;border:2px solid var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.steps div{background:#fff;color:#111;border:1px solid #eee;border-left:8px solid var(--y);border-radius:14px;padding:18px}
+.steps b{display:block;color:#111;font-size:17px;margin-bottom:6px}
+.steps p{margin:0;font-size:15px;color:#555}
+.pack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.pack div{border:2px solid #e6e6e6;border-radius:14px;padding:18px}
+.pack div.rec{border-color:var(--y);background:var(--panel);box-shadow:inset 0 0 0 2px var(--y)}
+.pack ul{padding-left:18px;margin:8px 0 0;font-size:15px}
+.badge{display:inline-block;background:var(--r);color:#fff;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;margin-left:6px;vertical-align:middle}
+footer.end{background:var(--y);color:#222;font-size:14px}
+@media (max-width:980px){.cover::before{top:auto;height:42%;width:100%;right:0;transform:none}.cover .in{grid-template-columns:1fr}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.two,.voice,.pack,.need,.steps{grid-template-columns:1fr}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.tr,.weeks{grid-template-columns:1fr}.weeks div:first-child{display:none}.iss{grid-template-columns:1fr;gap:6px}.iss .lv{justify-self:start}}
+@media (max-width:520px){.pages,.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="band cover">
+ <div class="in">
+  <div>
+   <div class="mark"><b>llantilandia</b><i>y llegue lejos</i></div>
+   <h1>Un sitio web a la altura de 11 tiendas y 50 años en Honduras</h1>
+   <p class="lede">Propuesta de rediseño completo de llantilandia.com: un sitio multipágina, rápido y pensado para el celular, que convierte visitas en mensajes de WhatsApp y clientes en tienda.</p>
+   <div class="kpis">
+    <div><b>8</b>páginas principales</div>
+    <div><b>6 a 7</b>semanas de trabajo</div>
+    <div><b>1 toque</b>a WhatsApp desde cualquier página</div>
+   </div>
+   <div class="toc">
+    <a href="#diagnostico">Diagnóstico</a><a href="#mapa">Mapa del sitio</a><a href="#paginas">Contenido</a><a href="#cronograma">Cronograma</a>
+   </div>
+  </div>
+  <div>
+   <div class="frame" id="frame">
+    <div class="fbar">
+     <div class="dots"><span></span><span></span><span></span></div>
+     <div class="url">llantilandia.com</div>
+     <div class="seg" role="group" aria-label="Vista de la maqueta">
+      <button id="vDesk" aria-pressed="true">Escritorio</button>
+      <button id="vMob" aria-pressed="false">Celular</button>
+     </div>
+    </div>
+    <div class="view" id="view">
+     <div class="m">
+      <div class="m-top w"><span>Lunes a sábado 7:30 a 5:00 · Domingos en Blvd. Los Próceres</span><span>11 tiendas en todo el país</span><span>WhatsApp 9606-4209</span></div>
+      <div class="m-nav w">
+       <div class="mark"><b>llantilandia</b><i>y llegue lejos</i></div>
+       <div class="m-links"><span>Llantas</span><span>Servicios</span><span>Sucursales</span><span>Promociones</span><span>Flotas</span><span>Nosotros</span></div>
+       <span class="m-btn">Cotizar por WhatsApp</span>
+       <span class="m-burger" aria-hidden="true"></span>
+      </div>
+      <section class="m-hero w">
+       <div>
+        <h2>Tu llanta ideal, <em>instalada hoy</em> en la tienda más cercana.</h2>
+        <p>Giti, GTRadial, Goodyear y más, con instalación incluida y precios con ISV. Escribe tu medida y te decimos qué hay en existencia.</p>
+        <form class="finder" id="finder">
+         <div class="ftabs"><span>Por medida</span><span>Por vehículo</span><span>Camión y bus</span></div>
+         <strong>¿Qué medida usa tu vehículo?</strong>
+         <div class="frow">
+          <select id="fw" aria-label="Ancho"><option>185</option><option>195</option><option selected>205</option><option>215</option><option>225</option><option>235</option><option>265</option></select>
+          <select id="fp" aria-label="Perfil"><option>50</option><option selected>55</option><option>60</option><option>65</option><option>70</option><option>75</option></select>
+          <select id="fr" aria-label="Rin"><option>R13</option><option>R14</option><option>R15</option><option selected>R16</option><option>R17</option><option>R18</option></select>
+          <button type="submit">Buscar</button>
+         </div>
+         <div class="fres" id="fres" aria-live="polite">La medida está en el costado de tu llanta, por ejemplo 205/55 R16.</div>
+        </form>
+       </div>
+       <svg class="tire" viewBox="0 0 200 200" aria-label="Llanta">
+        <defs>
+         <radialGradient id="rubber" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient>
+         <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#8d8d8d"/></linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="url(#rubber)"/>
+        <circle cx="100" cy="100" r="91" fill="none" stroke="#1d1d1d" stroke-width="9" stroke-dasharray="7 5"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#2c2c2c" stroke-width="2"/>
+        <text font-family="Archivo Black,sans-serif" font-size="9" fill="#ffe500" letter-spacing="1"><textPath href="#arc">LLANTILANDIA · 205/55 R16</textPath></text>
+        <path id="arc" d="M100,100 m-72,0 a72,72 0 1,1 144,0" fill="none"/>
+        <circle cx="100" cy="100" r="58" fill="url(#rim)"/>
+        <circle cx="100" cy="100" r="52" fill="#2a2a2a"/>
+        <g fill="url(#rim)">
+         <path d="M96 52h8l4 36h-16z"/><path d="M96 52h8l4 36h-16z" transform="rotate(72 100 100)"/><path d="M96 52h8l4 36h-16z" transform="rotate(144 100 100)"/><path d="M96 52h8l4 36h-16z" transform="rotate(216 100 100)"/><path d="M96 52h8l4 36h-16z" transform="rotate(288 100 100)"/>
+        </g>
+        <circle cx="100" cy="100" r="15" fill="url(#rim)" stroke="#777"/>
+        <circle cx="100" cy="100" r="6" fill="#e30613"/>
+       </svg>
+      </section>
+      <div class="m-brands w"><span>Giti</span><span>GTRadial</span><span>Goodyear</span><span>Savero</span><span>Adventuro</span></div>
+      <section class="m-sec w">
+       <h3>Llantas para cada camino</h3>
+       <div class="g4">
+        <div class="cat"><svg viewBox="0 0 90 40"><path d="M6 28c0-6 4-8 10-9l12-9h26l14 9c8 1 14 3 14 9v4H6z" fill="#111"/><circle cx="24" cy="32" r="7" fill="#ffe500" stroke="#111" stroke-width="3"/><circle cx="68" cy="32" r="7" fill="#ffe500" stroke="#111" stroke-width="3"/></svg><b>Autos y sedanes</b><small>Rin 13 a 18</small></div>
+        <div class="cat"><svg viewBox="0 0 90 40"><path d="M4 30v-9l8-2 8-11h22v11h40v11z" fill="#111"/><circle cx="20" cy="32" r="7" fill="#ffe500" stroke="#111" stroke-width="3"/><circle cx="68" cy="32" r="7" fill="#ffe500" stroke="#111" stroke-width="3"/></svg><b>Pickup y 4x4</b><small>Todo terreno y carretera</small></div>
+        <div class="cat"><svg viewBox="0 0 90 40"><rect x="4" y="6" width="58" height="24" rx="2" fill="#111"/><path d="M62 12h14l10 10v8H62z" fill="#111"/><circle cx="18" cy="32" r="6" fill="#ffe500" stroke="#111" stroke-width="3"/><circle cx="34" cy="32" r="6" fill="#ffe500" stroke="#111" stroke-width="3"/><circle cx="74" cy="32" r="6" fill="#ffe500" stroke="#111" stroke-width="3"/></svg><b>Camiones y buses</b><small>Carga, transporte y rastras</small></div>
+        <div class="cat"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#111"/><circle cx="20" cy="20" r="11" fill="#ffe500"/><g stroke="#111" stroke-width="3"><path d="M20 9v22M9 20h22M12 12l16 16M28 12 12 28"/></g><circle cx="20" cy="20" r="3" fill="#e30613"/></svg><b>Rines de lujo</b><small>Juegos de 4 con instalación</small></div>
+       </div>
+      </section>
+      <section class="m-sec w" style="padding-top:0">
+       <h3>Servicios en tienda</h3>
+       <div class="g4">
+        <div class="svc"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><b>Instalación</b><small>Montaje incluido al comprar tus llantas</small></div>
+        <div class="svc"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M3 12h18M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg></div><b>Alineado y balanceo</b><small>Manejo estable y desgaste parejo</small></div>
+        <div class="svc"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></div><b>Cambio de aceite</b><small>Lubricación mientras esperas</small></div>
+        <div class="svc"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M5 18a8 8 0 1 1 14 0"/><path d="M12 14l4-5"/></svg></div><b>Calibración</b><small>Presión correcta para cuidar tus llantas</small></div>
+       </div>
+      </section>
+      <section class="m-promo w">
+       <div><h3>Tire Days</h3><p>Los precios más bajos del año en todas nuestras tiendas. Llévate tus 4 llantas con instalación incluida.</p><span class="m-btn">Ver promociones</span></div>
+       <div class="tag"><span>Hasta</span><b>20% menos</b><span>en marcas seleccionadas</span></div>
+      </section>
+      <section class="m-sec w">
+       <h3>Estamos a nivel nacional</h3>
+       <div class="m-map">
+        <svg class="hn" viewBox="0 0 300 170" aria-label="Mapa de Honduras con sucursales">
+         <path d="M10 62 32 40l40-6 30 4 34-8 40 6 46-4 38 16 26 22-22 4-30 18-24 4-20 22-34 10-12 24-26-8-16-16-26-2-14-14-24-6-6-18-18-10z" fill="#ffe500" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+         <g fill="#e30613" stroke="#fff" stroke-width="1.5">
+          <circle cx="76" cy="52" r="6"/><circle cx="62" cy="44" r="5"/><circle cx="92" cy="60" r="5"/><circle cx="138" cy="40" r="5"/><circle cx="196" cy="42" r="5"/><circle cx="110" cy="86" r="5"/><circle cx="142" cy="104" r="6"/><circle cx="140" cy="146" r="5"/>
+         </g>
+         <g font-family="Archivo,sans-serif" font-size="9.5" font-weight="700" fill="#111">
+          <text x="44" y="30">Puerto Cortés</text><text x="20" y="68">San Pedro Sula</text><text x="98" y="58">El Progreso</text><text x="128" y="30">La Ceiba</text><text x="200" y="38">Tocoa</text><text x="60" y="94">Siguatepeque</text><text x="152" y="108">Tegucigalpa</text><text x="150" y="150">Choluteca</text>
+         </g>
+        </svg>
+        <div class="slist">
+         <div><b>San Pedro Sula</b>Blvd. Los Próceres · abre domingos<br><a href="#">Cómo llegar</a></div>
+         <div><b>San Pedro Sula</b>Col. Fernández Guzmán<br><a href="#">Cómo llegar</a></div>
+         <div><b>Tegucigalpa</b>Anillo Periférico<br><a href="#">Cómo llegar</a></div>
+         <div><b>La Ceiba</b>Lunes a sábado<br><a href="#">Cómo llegar</a></div>
+         <div><b>El Progreso</b>Lunes a sábado<br><a href="#">Cómo llegar</a></div>
+         <div><b>Ver las 11 tiendas</b>Siguatepeque, Tocoa, Puerto Cortés, Choluteca y más</div>
+        </div>
+       </div>
+      </section>
+      <section class="m-fleet w"><h3>¿Tienes una flota o un taller? Precios de mayoreo.</h3><span class="m-btn">Solicitar cotización</span></section>
+      <footer class="m-foot w">
+       <div><div class="mark"><b>llantilandia</b><i>y llegue lejos</i></div></div>
+       <div><b>Tienda</b>Llantas<br>Rines<br>Servicios<br>Promociones</div>
+       <div><b>Empresa</b>Nosotros<br>Sucursales<br>Flotas y mayoreo<br>Contacto</div>
+       <div><b>Contacto</b>(+504) 2550-9142<br>WhatsApp 9606-4209<br>info@llantilandia.com</div>
+      </footer>
+      <div class="wa" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></div>
+     </div>
+    </div>
+   </div>
+   <p class="fcap">Maqueta navegable del nuevo inicio. Desplázate dentro del navegador y prueba el buscador de medidas.</p>
+  </div>
+ </div>
+</header>
+
+<nav class="sec" aria-label="Secciones">
+ <div class="in"><a href="#diagnostico">Diagnóstico</a><a href="#marca">La marca</a><a href="#mapa">Mapa del sitio</a><a href="#paginas">Contenido por página</a><a href="#funciones">Funcionalidades</a><a href="#diseno">Dirección de diseño</a><a href="#cronograma">Cronograma</a><a href="#alcance">Alcance</a><a href="#pasos">Siguientes pasos</a></div>
+</nav>
+
+<section class="band" id="diagnostico">
+ <div class="in two">
+  <div>
+   <h2>El sitio actual le resta confianza a una marca que ya es fuerte</h2>
+   <p class="lede">Revisamos llantilandia.com en diciembre de 2026. Es una plantilla de WordPress que nunca se terminó: el visitante ve textos de prueba, botones que no llevan a ningún lado y datos que contradicen lo que la marca comunica en redes.</p>
+   <div class="issues" id="issues"></div>
+  </div>
+  <aside class="score">
+   <h3>Estado del sitio actual</h3>
+   <p class="small">Valoración propia del equipo, de 0 a 100, según lo observado en la revisión.</p>
+   <div id="bars"></div>
+   <p style="margin:16px 0 0;font-size:15px;color:#333">Lo que sí funciona: la marca tiene colores muy reconocibles, fotos reales de sus tiendas y una comunidad de casi 11 mil seguidores en Instagram. Todo eso se aprovecha en la propuesta.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="band yel" id="marca">
+ <div class="in two">
+  <div>
+   <h2>Lo que la marca ya dice en Instagram, el sitio lo tiene que decir mejor</h2>
+   <p class="lede">En @llantilandiahonduras la marca es cercana, alegre y de ofertas: tips de cuidado, giveaways, temporada de Tire Days, presencia en eventos y un mapa con todas las tiendas. El sitio nuevo hereda esa voz y ese color.</p>
+   <div class="chips"><span>Giti</span><span>GTRadial</span><span>Goodyear</span><span>Savero</span><span>Adventuro</span></div>
+   <p>Datos que el sitio debe comunicar desde el primer vistazo: importador y comercializador con unos 50 años en el país, 11 tiendas en 8 ciudades, instalación incluida, precios con ISV, venta al detalle y por mayor, y atención por WhatsApp.</p>
+   <p class="small">Fuentes: perfil de Instagram, linktr.ee/llantilandiahn y notas de El Heraldo (2023) y La Prensa (2021). Datos de sucursales y horarios a confirmar con el cliente.</p>
+  </div>
+  <div>
+   <div class="sw">
+    <div style="background:#fff;color:#111"><b>Blanco</b>#FFFFFF · color principal y fondos</div>
+    <div style="background:#ffe500;color:#111"><b>Amarillo Llantilandia</b>#FFE500 · franjas, botones y destacados</div>
+    <div style="background:#e30613;color:#fff"><b>Rojo logo</b>#E30613 · logo, WhatsApp y precios</div>
+    <div style="background:#111;color:#fff"><b>Negro</b>#111111 · textos</div>
+   </div>
+   <p style="font-size:15px">Tipografía propuesta: Archivo Black para títulos, por su peso parecido al logotipo, y Archivo para textos. Ambas gratuitas, rápidas de cargar y legibles en celular.</p>
+   <p style="font-size:15px">El logo se usará siempre sobre blanco o amarillo con suficiente margen. Hoy aparece sobre una franja amarilla y negra que lo hace casi ilegible.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="mapa">
+ <div class="in">
+  <h2>Ocho páginas, cada una con un trabajo claro</h2>
+  <p class="lede">El sitio deja de ser una sola página de plantilla. Cada página responde una pregunta concreta del cliente y termina en una acción: escribir por WhatsApp, llamar o llegar a la tienda.</p>
+  <div class="map">
+   <div class="root">Inicio</div>
+   <div class="pages" id="pages"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="paginas" style="background:var(--panel)">
+ <div class="in">
+  <h2>Contenido de cada página</h2>
+  <p class="lede">Detalle de secciones por página. Todo el contenido se escribe en español, con datos reales de la empresa y fotos de sus tiendas y equipo.</p>
+  <div class="pages" id="detail"></div>
+ </div>
+</section>
+
+<section class="band dark" id="funciones">
+ <div class="in">
+  <h2>Funcionalidades que venden, no solo informan</h2>
+  <p class="lede">Pensadas para el cliente hondureño que busca desde el celular y prefiere cerrar la compra por WhatsApp o en tienda.</p>
+  <div class="feat" id="feat"></div>
+ </div>
+</section>
+
+<section class="band" id="diseno">
+ <div class="in two">
+  <div>
+   <h2>Dirección de diseño: blanco limpio, amarillo de marca</h2>
+   <p>Fondo blanco para que el sitio se sienta limpio, moderno y fácil de leer. El amarillo de las tiendas marca lo importante: franjas, botones de búsqueda, promociones y detalles. El rojo queda solo para el logo, los botones de WhatsApp y los precios en oferta. Así el ojo siempre sabe dónde tocar.</p>
+   <p>Fotografía real: fachadas, bahías de servicio, equipo uniformado y producto en primer plano. Nada de fotos genéricas de bancos de imágenes. Se recomienda una sesión de fotos de medio día en dos tiendas.</p>
+   <p>Diseño primero para celular: menú simple, botón de WhatsApp siempre visible, textos cortos y páginas que cargan en menos de 3 segundos con datos móviles.</p>
+  </div>
+  <div>
+   <h3>Tono de voz: cercano, directo y hondureño</h3>
+   <div class="voice">
+    <div class="no"><small>Hoy</small>Si quieres empezar un proyecto con nosotros, contáctanos.</div>
+    <div class="si"><small>Propuesta</small>Escríbenos tu medida por WhatsApp y te decimos precio y existencia en tu tienda más cercana.</div>
+    <div class="no"><small>Hoy</small>Get A Quote</div>
+    <div class="si"><small>Propuesta</small>Cotizar por WhatsApp</div>
+    <div class="no"><small>Hoy</small>Featured Works · View Services · Read More</div>
+    <div class="si"><small>Propuesta</small>Promociones · Nuestros servicios · Conoce más</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band yel" id="cronograma">
+ <div class="in">
+  <h2>Del arranque al lanzamiento en 6 a 7 semanas</h2>
+  <p class="lede">El tiempo depende de la entrega de fotos, precios y datos de sucursales. Cada fase cierra con una revisión y aprobación del cliente.</p>
+  <div class="tl">
+   <div class="weeks"><div></div><div><span>Sem 1</span><span>Sem 2</span><span>Sem 3</span><span>Sem 4</span><span>Sem 5</span><span>Sem 6</span><span>Sem 7</span></div></div>
+   <div id="tl" class="tl"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="alcance">
+ <div class="in">
+  <h2>Dos formas de arrancar</h2>
+  <p class="lede">Ambas incluyen las 8 páginas, diseño a la medida, dominio actual, versión para celular y capacitación. La inversión de cada opción se presenta en documento aparte.</p>
+  <div class="pack">
+   <div><h3>Sitio de marca</h3><p style="margin:0">Todo lo necesario para verse profesional y generar contactos.</p>
+    <ul><li>8 páginas con contenido y fotos</li><li>Sucursales con mapa, horarios y WhatsApp por tienda</li><li>Promociones editables por el cliente</li><li>Formulario de flotas y mayoreo</li><li>SEO local y Google Business en las 11 tiendas</li></ul></div>
+   <div class="rec"><h3>Sitio de marca + catálogo <span class="badge">Recomendado</span></h3><p style="margin:0">Lo anterior, más un catálogo que responde la pregunta que más reciben.</p>
+    <ul><li>Catálogo de llantas por medida, marca y tipo de vehículo</li><li>Buscador de medida en el inicio</li><li>Cotización por WhatsApp con la llanta elegida</li><li>Carga de productos por hoja de Excel</li><li>Base lista para venta en línea en una siguiente fase</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pasos" style="background:var(--panel)">
+ <div class="in two">
+  <div>
+   <h2>Lo que necesitamos de Llantilandia</h2>
+   <ul class="need">
+    <li>Logo en alta calidad (vector o PNG)</li>
+    <li>Dirección, horario y WhatsApp de cada tienda</li>
+    <li>Marcas, medidas y precios base para el catálogo</li>
+    <li>Historia de la empresa y año de fundación</li>
+    <li>Acceso al dominio y hosting actual</li>
+    <li>Un contacto para aprobar cada fase</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Siguientes pasos</h2>
+   <div class="steps" style="grid-template-columns:1fr">
+    <div><b>Aprobar alcance</b><p>Elegir entre sitio de marca o sitio con catálogo.</p></div>
+    <div><b>Reunión de arranque</b><p>Una hora para recoger datos, accesos y fechas de fotos.</p></div>
+    <div><b>Primera revisión en 2 semanas</b><p>Diseño del inicio y de una página interna, listos para comentar.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band end"><div class="in">Propuesta preparada para Llantilandia Honduras · Diciembre de 2026. La maqueta usa textos y descuentos de ejemplo; marcas, horarios y sucursales se tomaron de fuentes públicas y se confirmarán con el cliente.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const issues=[
+ ["a","Textos de prueba a la vista","Hay “TBD” en varias secciones, párrafos en latín (Lorem ipsum) y una sección de preguntas frecuentes que repite tres veces “¿Tiene su empresa arquitectos e ingenieros?”."],
+ ["a","Botones que no llevan a ningún lado","Get A Quote, Contáctanos, Read More, View Services y los enlaces del pie apuntan a “#”. Los íconos de redes sociales tampoco abren las cuentas reales."],
+ ["a","Sin WhatsApp","El canal donde la marca realmente vende (9606-4209) no aparece en el sitio."],
+ ["a","Una sola sucursal de once","Solo se muestra la dirección de la Col. Fernández Guzmán. Faltan Tegucigalpa, La Ceiba, Siguatepeque, Tocoa, Puerto Cortés, El Progreso, Choluteca y la tienda de Los Próceres."],
+ ["b","Datos que se contradicen","El sitio dice “+20 años de experiencia” y la prensa habla de 50 años. El horario dice lunes a domingo, pero solo una tienda abre domingos. Las cifras de clientes y proyectos están vacías."],
+ ["b","Sin marcas ni catálogo","No se mencionan Giti, GTRadial, Goodyear, Savero ni Adventuro, ni se puede buscar una medida."],
+ ["b","Mezcla de inglés y plantilla de construcción","Títulos como Featured Works o Get A Quote y frases de una plantilla de remodelación (“empezar un proyecto”)."],
+ ["c","Detalles que se notan","El logo queda casi ilegible sobre la franja del encabezado, faltan tildes, hay errores como “Amado” por “Armado”, el pie dice “© 2022 Cayas Project” y la descripción para Google es solo “Llantilandia”."]
+];
+const lvl={a:"Crítico",b:"Alto",c:"Medio"};
+$("#issues").innerHTML=issues.map(([l,t,d])=>`<div class="iss"><span class="lv ${l}">${lvl[l]}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join("");
+const bars=[["Contenido completo",15],["Llamados a la acción",10],["Información de tiendas",15],["Imagen de marca",40],["Posicionamiento en Google",20]];
+$("#bars").innerHTML=bars.map(([n,v])=>`<div class="bar"><span><b>${n}</b><span>${v}</span></span><i style="--v:${v}%;--c:${v>=40?'#ffe500':'#e30613'}"></i></div>`).join("");
+
+const pages=[
+ ["Inicio","La puerta de entrada: qué vendemos, dónde estamos y cómo escribirnos.",["Buscador de llantas por medida","Marcas que distribuimos","Categorías y servicios","Promoción activa","Mapa de tiendas y mayoreo"]],
+ ["Llantas","Catálogo por medida, marca y tipo de vehículo.",["Filtros: ancho, perfil, rin, marca y uso","Ficha por llanta con fotos y uso recomendado","Botón “Cotizar por WhatsApp” con el modelo ya escrito","Rines de lujo como categoría propia"]],
+ ["Servicios","Todo lo que se hace en tienda, explicado en simple.",["Instalación, alineado y balanceo","Cambio de aceite y calibración","Qué incluye cada servicio y cuánto tarda","Qué tiendas ofrecen cada servicio"]],
+ ["Sucursales","Las 11 tiendas con lo que el cliente necesita para llegar.",["Mapa de Honduras con todas las tiendas","Dirección, horario y teléfono","WhatsApp directo a cada tienda","Botón “Cómo llegar” a Google Maps y Waze"]],
+ ["Promociones","Ofertas vigentes que el equipo puede actualizar solo.",["Tire Days y temporadas","Descuentos por marca o medida","Fecha de vigencia visible","Condiciones claras"]],
+ ["Flotas y mayoreo","Ventas a empresas, talleres y transportistas.",["Beneficios de comprar por volumen","Llantas para camión, bus y rastra","Formulario de cotización empresarial","Contacto de ventas corporativas"]],
+ ["Nosotros","Unos 50 años de historia que generan confianza.",["Historia y línea de tiempo","Marcas que representamos","Equipo y responsabilidad ambiental","Eventos y patrocinios"]],
+ ["Contacto","Todas las formas de comunicarse en un solo lugar.",["WhatsApp, teléfono y correo","Formulario simple","Preguntas frecuentes reales","Redes sociales enlazadas"]]
+];
+$("#pages").innerHTML=pages.map(([t,d],i)=>`<div class="pg"><span class="no">${i+1}</span><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join("");
+$("#detail").innerHTML=pages.map(([t,,l])=>`<div class="pg"><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+const feat=[
+ ["WhatsApp en todo el sitio","Botón flotante y mensajes prellenados con la página, la llanta o la tienda que el cliente estaba viendo."],
+ ["Buscador por medida","El cliente escribe 205/55 R16 y ve las opciones disponibles por marca y precio."],
+ ["Localizador de tiendas","Mapa, horario, teléfono y ruta en un toque, con la tienda más cercana primero."],
+ ["Promociones editables","Panel sencillo para que el equipo de mercadeo publique ofertas sin depender de nadie."],
+ ["SEO local","Páginas por ciudad, ficha de Google Business en las 11 tiendas y textos pensados para búsquedas como “llantas en San Pedro Sula”."],
+ ["Medición","Google Analytics y conteo de clics a WhatsApp y llamadas para saber qué genera ventas."],
+ ["Rápido en celular","Imágenes optimizadas, menos de 3 segundos de carga con datos móviles."],
+ ["Seguridad y respaldo","Certificado SSL, respaldos automáticos y actualizaciones."],
+ ["Listo para crecer","Base preparada para venta en línea y pagos con tarjeta en una fase posterior."]
+];
+$("#feat").innerHTML=feat.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+const tl=[["Descubrimiento","Reunión, datos y accesos",0,1],["Arquitectura y textos","Mapa y contenido",.5,1.5],["Diseño visual","Inicio y páginas internas",1.5,2],["Desarrollo","Páginas, catálogo y panel",3,2.5],["Contenido y fotos","Carga de productos y tiendas",4,1.5],["Pruebas y lanzamiento","Celular, velocidad, SEO",5.5,1.5]];
+$("#tl").innerHTML=tl.map(([t,s,a,w])=>`<div class="tr"><b>${t}<small>${s}</small></b><div class="track"><i style="--s:${a/7*100}%;--w:${w/7*100}%">${w} sem</i></div></div>`).join("");
+
+const frame=$("#frame"),d=$("#vDesk"),m=$("#vMob");
+const setV=mob=>{frame.classList.toggle("mob",mob);d.setAttribute("aria-pressed",!mob);m.setAttribute("aria-pressed",mob)};
+d.addEventListener("click",()=>setV(false));m.addEventListener("click",()=>setV(true));
+$("#finder").addEventListener("submit",e=>{e.preventDefault();$("#fres").textContent=`Ejemplo: 205/55 R16 tendría 6 opciones en Giti, GTRadial y Goodyear, con botón para cotizar por WhatsApp.`.replace("205/55 R16",`${$("#fw").value}/${$("#fp").value} ${$("#fr").value}`)});
+}
+</script>
+</body>
+</html>
