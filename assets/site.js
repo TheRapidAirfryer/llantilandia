@@ -74,7 +74,7 @@ ${sp}
 </article>`;
   }
 
-  const NAV = [['index.html', 'Inicio'], ['llantas.html', 'Llantas'], ['servicios.html', 'Servicios'], ['sucursales.html', 'Sucursales'], ['promociones.html', 'Promociones'], ['flotas.html', 'Flotas'], ['nosotros.html', 'Nosotros'], ['contacto.html', 'Contacto']];
+  const NAV = [['index.html', 'Inicio'], ['llantas.html', 'Llantas'], ['servicios.html', 'Servicios'], ['nosotros.html', 'Nosotros'], ['contacto.html', 'Contacto']];
 
   /* Tiendas conocidas por fuentes públicas; confirmar direcciones y horarios con el cliente */
   const S = [
