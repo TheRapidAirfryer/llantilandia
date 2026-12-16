@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Llantas · Llantilandia Honduras</title>
+<meta name="description" content="Catálogo de llantas para auto, pickup, 4x4, camión y bus. Filtra por medida y marca y cotiza por WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="hd"></div>
+<main class="w">
+ <div class="crumbs"><a href="index.html">Inicio</a> / Llantas</div>
+ <div class="cat-head">
+  <div><h1 class="d">Catálogo de llantas</h1><p class="sample" style="margin:6px 0 0">Precios y existencias de ejemplo. Instalación incluida en todas las tiendas.</p></div>
+  <button class="btn o ftoggle" id="ftoggle" aria-expanded="false" aria-controls="filters">Filtros</button>
+ </div>
+ <div class="layout">
+  <aside class="filters" id="filters" aria-label="Filtros">
+   <div><h3>Medida</h3><div class="fsize"><select id="sw" aria-label="Ancho"></select><select id="sp" aria-label="Perfil"></select><select id="sr" aria-label="Rin"></select></div></div>
+   <div><h3>Tipo de vehículo</h3><div id="ftype"></div></div>
+   <div><h3>Marca</h3><div id="fbrand"></div></div>
+   <div><label class="chk"><input type="checkbox" id="fo"> Solo ofertas</label></div>
+   <button class="btn o" id="clear" type="button">Limpiar filtros</button>
+  </aside>
+  <section>
+   <div class="toolbar"><span id="count" aria-live="polite"></span>
+    <label style="display:flex;align-items:center;gap:8px">Ordenar<select id="sort"><option value="rel">Recomendadas</option><option value="lo">Precio menor</option><option value="hi">Precio mayor</option></select></label></div>
+   <div class="grid" id="list" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))"></div>
+  </section>
+ </div>
+</main>
+<div id="ft"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+LL.chrome('Llantas');
+const P = LL.P;
+const uniq = a => [...new Set(a)].sort((x, y) => x - y);
+const any = '<option value="">Todos</option>';
+$('#sw').innerHTML = any + uniq(P.map(x => x.w)).map(v => `<option>${v}</option>`).join('');
+$('#sp').innerHTML = any + uniq(P.filter(x => x.p).map(x => x.p)).map(v => `<option>${v}</option>`).join('');
+$('#sr').innerHTML = any + uniq(P.map(x => x.r)).map(v => `<option value="${v}">R${v}</option>`).join('');
+const TYPES = { auto: 'Auto y sedán', pickup: 'Pickup y SUV', '4x4': '4x4 todo terreno', camion: 'Camión y bus' };
+$('#ftype').innerHTML = Object.entries(TYPES).map(([k, t]) => `<label class="chk"><input type="checkbox" name="t" value="${k}"> ${t}</label>`).join('');
+$('#fbrand').innerHTML = ['Giti', 'GTRadial', 'Goodyear', 'Savero', 'Adventuro'].map(b => `<label class="chk"><input type="checkbox" name="b" value="${b}"> ${b}</label>`).join('');
+
+function render() {
+  const w = $('#sw').value, p = $('#sp').value, r = $('#sr').value;
+  const ts = [...document.querySelectorAll('[name=t]:checked')].map(i => i.value);
+  const bs = [...document.querySelectorAll('[name=b]:checked')].map(i => i.value);
+  let a = P.filter(x => (!w || x.w == w) && (!p || x.p == p) && (!r || x.r == r) && (!ts.length || ts.includes(x.t)) && (!bs.length || bs.includes(x.b)) && (!$('#fo').checked || x.old));
+  const s = $('#sort').value;
+  if (s === 'lo') a = a.slice().sort((x, y) => x.pr - y.pr);
+  if (s === 'hi') a = a.slice().sort((x, y) => y.pr - x.pr);
+  $('#count').textContent = a.length === 1 ? '1 llanta' : `${a.length} llantas`;
+  const want = [w, p, r && 'R' + r].filter(Boolean).join(' ');
+  $('#list').innerHTML = a.length ? a.map(LL.card).join('') :
+    `<div class="empty"><h3 class="d" style="margin-bottom:8px">No vemos esa medida en línea</h3><p style="margin:0 0 14px">Seguro la tenemos en alguna tienda. Escríbenos y te confirmamos existencia.</p><a class="btn wa" href="${LL.wa('Hola, busco llantas ' + want)}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`;
+}
+document.querySelectorAll('.filters select, .filters input, #sort').forEach(el => el.addEventListener('change', render));
+$('#clear').addEventListener('click', () => { document.querySelectorAll('.filters select').forEach(s => s.value = ''); document.querySelectorAll('.filters input').forEach(i => i.checked = false); render(); });
+$('#ftoggle').addEventListener('click', () => { const o = $('#filters').classList.toggle('open'); $('#ftoggle').setAttribute('aria-expanded', o); });
+
+/* medida desde el buscador del inicio: #205-55-16 */
+const m = decodeURIComponent(location.hash.slice(1)).match(/^(\d+)-(\d+)-(\d+)$/);
+if (m) {
+  const set = (id, v, t) => { const s = $(id); if (![...s.options].some(o => o.value == v)) s.add(new Option(t || v, v)); s.value = v; };
+  set('#sw', m[1]); set('#sp', m[2]); set('#sr', m[3], 'R' + m[3]);
+}
+render();
+}
+</script>
+</body>
+</html>
