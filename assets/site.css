@@ -135,7 +135,7 @@ select,input{font:inherit;font-size:16px;border:2px solid #e2e2e2;border-radius:
 .bc .from{font-size:13.5px;margin-top:10px;opacity:.85}
 .bc .amt{font:400 clamp(22px,2.6vw,30px)/1.1 "Archivo Black",sans-serif;margin-bottom:14px}
 .bc.k .amt{color:var(--y)}
-.bc .tw{margin-top:auto;width:118%;margin-bottom:-52%;filter:drop-shadow(0 -6px 18px rgba(0,0,0,.35));transition:transform .5s}
+.bc .tw{margin-top:auto;width:100%;margin-bottom:-38%;padding-top:18px;filter:drop-shadow(0 -6px 18px rgba(0,0,0,.35));transition:transform .5s}
 .bc:hover .tw{transform:translateY(-6px)}
 .bc .tw svg,.bc .tw img{width:100%;height:auto;display:block}
 
@@ -263,3 +263,4 @@ textarea{font:inherit;font-size:16px;border:2px solid #e2e2e2;border-radius:10px
 .ch{display:flex;gap:14px;align-items:flex-start}
 .ch .ic{flex:none;width:48px;height:48px;border-radius:12px;background:var(--y);display:grid;place-items:center}
 .ch a{font-weight:800;text-decoration:none;font-size:17px}
+.plate{display:inline-flex;align-items:center}.plate .bl{height:34px}
