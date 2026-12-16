@@ -168,7 +168,7 @@ $('#bcards').innerHTML = [
  ['k','Pickup y SUV','3,790','Savero',{tread:'road',rim:'black',spokes:6}],
  ['y','4x4 todo terreno','3,990','Adventuro',{tread:'at',rim:'black',spokes:6}],
  ['k','Camión y bus','7,900','Goodyear',{tread:'hd',rim:'steel'}]
-].map(([c,t,a,b,o]) => `<a class="bc ${c}" href="llantas.html"><h3>${t}</h3><span class="from">Desde</span><span class="amt">L ${a}</span><span class="plate">${LL.badge(b)}</span><div class="tw">${LL.tire(o)}</div></a>`).join('');
+].map(([c,t,a,b,o]) => `<a class="bc ${c}" href="llantas.html"><h3>${t}</h3><span class="from">Desde</span><span class="amt">L ${a}</span><span class="plate">${LL.badge(b)}</span><div class="tw">${LL.img(null)}</div></a>`).join('');
 
 $('#stores').innerHTML = LL.S.slice(0, 6).map(x => `<div class="st"><b>${x.c}</b>${x.sun ? x.a + ' · abre domingos' : x.a}<br><a href="${LL.maps(x.c + ' ' + x.n)}" target="_blank" rel="noopener">Cómo llegar</a></div>`).join('');
 

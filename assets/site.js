@@ -41,6 +41,8 @@ ${sp}
 </svg>`;
   }
 
+  const IMG = 'assets/img/llanta-default.webp';
+  const img = (x, alt) => `<img src="${x && x.img || IMG}" srcset="${x && x.img || 'assets/img/llanta-default-400.webp 400w, ' + IMG + ' 800w'}" sizes="(max-width:760px) 45vw, 280px" alt="${esc(alt || 'Llanta')}" loading="lazy" width="800" height="800">`;
   const BRANDS = {
     Giti: '<span class="bl giti">Giti</span>',
     GTRadial: '<span class="bl gt"><span>GT</span>RADIAL</span>',
@@ -70,7 +72,7 @@ ${sp}
     const s = size(x);
     const pct = x.old ? Math.round((1 - x.pr / x.old) * 100) : 0;
     return `<article class="card">
-<div class="pic">${badge(x.b, 1)}${pct ? `<span class="off">-${pct}%</span>` : ''}${tire({ tread: x.tread, rim: x.rim, spokes: x.sp || 5, label: x.b === 'GTRadial' ? 'GT RADIAL' : x.b.toUpperCase() })}</div>
+<div class="pic">${badge(x.b, 1)}${pct ? `<span class="off">-${pct}%</span>` : ''}${img(x, x.b + ' ' + x.m + ' ' + s)}</div>
 <div class="body"><h3>${esc(x.b === 'Savero' || x.b === 'Adventuro' ? 'GTRadial ' + x.m : x.m)}</h3><span class="size">${s}</span><p>${esc(x.d)}</p>
 <div class="price"><b>${L(x.pr)}</b>${x.old ? `<s>${L(x.old)}</s>` : ''}<small>c/u, ISV incluido</small></div></div>
 <div class="acts"><a class="btn wa" href="${wa(`Hola, quiero cotizar ${x.b} ${x.m} ${s}`)}" target="_blank" rel="noopener">Cotizar</a><a class="btn o" href="llantas.html#${encodeURIComponent(x.m)}">Detalles</a></div>
@@ -115,5 +117,5 @@ ${sp}
     if (b) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   }
 
-  return { tire, badge, P, S, HRS, maps, card, size, wa, chrome, esc, L };
+  return { tire, img, badge, P, S, HRS, maps, card, size, wa, chrome, esc, L };
 })();
